@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "_macros.html" import pub, note_item, stars %}
 {% block main %}
 <section class="hero wrap">
   <div class="hero-text">
@@ -12,67 +11,45 @@
       <a href="/{{ site.cv }}">CV ↗</a>
     </p>
   </div>
+
   <figure class="hero-fig">
     {{ embed }}
-    <figcaption><b>Fig. 1</b> A UMAP of my research interests. Hover a cluster. (n = 474 cells, all simulated in <code>build.py</code>.)</figcaption>
-  </figure>
-</section>
-
-<section class="wrap now">
-  <span class="label">Now</span>
-  <p>{{ site.now }}</p>
-</section>
-
-<section class="wrap section">
-  <header class="section-head">
-    <h2>Selected publications</h2>
-    <a class="more" href="/research/">All research →</a>
-  </header>
-  <div class="pubs">
-    {% for p in research.publications if p.selected %}{{ pub(p) }}{% endfor %}
-  </div>
-</section>
-
-<section class="wrap section split">
-  <div>
-    <header class="section-head">
-      <h2>Paper notes</h2>
-      <a class="more" href="/notes/">All notes →</a>
-    </header>
-    {% if notes %}
-      <div class="notes-list compact">{% for n in notes %}{{ note_item(n) }}{% endfor %}</div>
-    {% else %}
-      <p class="empty">Notes on papers I've been reading are coming soon.</p>
-    {% endif %}
-  </div>
-  <div>
-    <header class="section-head">
-      <h2>Recently read</h2>
-      <a class="more" href="/books/">Bookshelf →</a>
-    </header>
-    <ul class="recent-books">
-      {% for b in books.recent %}
-      <li>
-        <span class="mini-spine g-{{ b.genre }} s{{ b.shade }}" aria-hidden="true"></span>
-        <div>
-          <b>{{ b.title }}</b><span class="by">{{ b.author }}</span>
-          <span class="when">{% if b.rating %}{{ stars(b.rating) }}{% endif %} {{ b.read | date('%b %Y') }}</span>
-        </div>
-      </li>
+    <figcaption><b>Fig. 1</b> My papers, clustered by the lab they came out of. Pick a cluster.</figcaption>
+    <div class="lab-legend" role="group" aria-label="Labs">
+      {% for lab in research.labs %}
+      <button type="button" data-lab="{{ lab.id }}" style="--c:{{ lab.css_color }}" aria-pressed="false">
+        <i></i>{{ lab.name }}<span>{{ lab.papers | length }}</span>
+      </button>
       {% endfor %}
-    </ul>
-  </div>
+    </div>
+    {% for lab in research.labs %}
+    <div class="lab-panel" data-lab="{{ lab.id }}" style="--c:{{ lab.css_color }}" hidden>
+      <p class="lab-meta"><b>{{ lab.name }}</b> · {{ lab.place }} · {{ lab.years }}</p>
+      <ol>
+        {% for p in lab.papers %}
+        {% set url = (p.links or {}).paper or (p.links or {}).preprint %}
+        <li>
+          {% if url %}<a href="{{ url }}">{{ p.title }}</a>{% else %}<span class="t">{{ p.title }}</span>{% endif %}
+          <span class="v"><em>{{ p.venue }}</em> · {{ p.year }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endfor %}
+  </figure>
 </section>
 
 <section class="wrap section">
   <header class="section-head"><h2>Path so far</h2></header>
   <ol class="path">
     {% for p in site.path %}
-    <li>
+    {% set lab = labs_by_id.get(p.lab) %}
+    <li class="{{ 'current' if p.current }}" style="--c:{{ lab.css_color if lab else 'var(--white)' }}">
       <span class="when">{{ p.when }}</span>
       <div>
         <b>{{ p.what }}</b> <span class="where">· {{ p.where }}</span>
         {% if p.note %}<p>{{ p.note }}</p>{% endif %}
+        {% if p.thesis %}<p class="thesis"><span class="label">Thesis</span>{{ p.thesis }}</p>{% endif %}
       </div>
     </li>
     {% endfor %}
@@ -81,10 +58,13 @@
 
 <section class="wrap section">
   <header class="section-head"><h2>Interests</h2></header>
-  <dl class="interests">
+  <div class="interests">
     {% for k, vs in site.interests.items() %}
-    <div><dt>{{ k }}</dt><dd>{% for v in vs %}<span>{{ v }}</span>{% endfor %}</dd></div>
+    <div>
+      <h3><span>0{{ loop.index }}</span>{{ k }}</h3>
+      <ul>{% for v in vs %}<li>{{ v }}</li>{% endfor %}</ul>
+    </div>
     {% endfor %}
-  </dl>
+  </div>
 </section>
 {% endblock %}

@@ -1,6 +1,6 @@
 # Everything about you that appears on the site lives here.
 name: Vignesh V. Venkat
-short_name: Vignesh
+short_name: V.V. Venkat
 tagline: Computational biologist
 url: https://viggyvenkat.github.io
 photo: images/headshot.jpg
@@ -11,16 +11,12 @@ bio: |
   I study how tissues change with **aging** and **cancer**, using single-cell and
   spatial transcriptomics, machine learning, and a lot of careful plotting.
 
-  I'm an M.S. student in Biomedical Data Science at the **Icahn School of Medicine
-  at Mount Sinai**, working with Alexander Tsankov
-  on senescence programs in the human lung. Before that I studied Computer Science and
-  Cognitive Science at **Rutgers**, where I still work with Subhajyoti De on the
-  tumor microenvironment.
+  M.S. at the **Icahn School of Medicine at Mount Sinai**, training under
+  Professor Alexander M. Tsankov, PhD.
 
-# One line about what you're doing right now. Update it whenever.
-now: >
-  Writing my thesis on spatial and disease-related dynamics of lung
-  senescence-marker-associated programs (CDKN1A vs. CDKN2A niches with 10x Xenium).
+  B.S. at **Rutgers University, New Brunswick**, training under Professor Subhajyoti De.
+
+  My research encompasses studying the intersection of lung biology & machine learning.
 
 links:
   - { label: Email,          url: "mailto:vignesh.v2003@gmail.com" }
@@ -39,10 +35,14 @@ path:
     what: M.S., Biomedical Data Science
     where: Icahn School of Medicine at Mount Sinai
     note: Graduate researcher, Tsankov Lab · NIH SenNet consortium
+    thesis: Spatial and disease-related dynamics of lung senescence-marker-associated programs (CDKN1A vs. CDKN2A niches with 10x Xenium)
+    lab: tsankov
+    current: true
   - when: 2023 – now
     what: Research Assistant
     where: De Lab, Rutgers Cancer Institute
     note: Built OncoTerrain and EON
+    lab: de
   - when: 2023
     what: Web/AI Intern
     where: News Corp Global Technology
@@ -51,6 +51,7 @@ path:
     what: Research Assistant
     where: PROMiS Lab, Rutgers Institute for Health
     note: Built Hygieia
+    lab: ahmed
   - when: 2021 – 2025
     what: B.S., Computer Science & Cognitive Science
     where: Rutgers University, New Brunswick

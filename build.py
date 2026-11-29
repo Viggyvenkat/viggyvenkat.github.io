@@ -32,6 +32,7 @@ ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "_site"
 COPY_DIRS = ["static", "images", "cv"]
+PALETTE = {"orange": "var(--orange)", "white": "var(--white)", "green": "var(--green)"}
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -56,11 +57,7 @@ def render_md(text: str) -> Markup:
         return f"\x00MATH{len(stash) - 1}\x00"
 
     text = MATH_RE.sub(keep, text)
-    out = markdown.markdown(
-        text,
-        extensions=["extra", "smarty", "sane_lists", "toc"],
-        output_format="html",
-    )
+    out = markdown.markdown(text, extensions=["extra", "smarty", "sane_lists", "toc"])
     out = re.sub(r"\x00MATH(\d+)\x00", lambda m: stash[int(m.group(1))], out)
     return Markup(out)
 
@@ -89,63 +86,178 @@ def as_date(v) -> dt.date | None:
     return dt.date.fromisoformat(str(v))
 
 
-# ----------------------------------------------------------------------------- the "UMAP of me"
+def parse_read(v) -> tuple[dt.date | None, str]:
+    """Accept 2025, '2025-03' or 2025-03-14. Returns (sortable date, display label)."""
+    if v is None:
+        return None, ""
+    if isinstance(v, dt.date):
+        return v, v.strftime("%B %Y")
+    s = str(v)
+    if re.fullmatch(r"\d{4}", s):
+        return dt.date(int(s), 1, 1), s
+    if re.fullmatch(r"\d{4}-\d{2}", s):
+        d = dt.date(int(s[:4]), int(s[5:]), 1)
+        return d, d.strftime("%B %Y")
+    d = dt.date.fromisoformat(s)
+    return d, d.strftime("%B %Y")
 
-EMBED_CLUSTERS = [
-    # label,                    centre (x,y), spread (sx,sy), angle, n, colour var
-    ("senescence",              (300, 150), (46, 22), 25, 70, "c1"),
-    ("aging lung",              (395, 210), (40, 26), -10, 64, "c2"),
-    ("tumor microenvironment",  (170, 250), (52, 28), 40, 78, "c3"),
-    ("spatial (Xenium)",        (250, 330), (34, 20), -30, 48, "c4"),
-    ("single-cell",             (110, 140), (40, 30), 0, 60, "c5"),
-    ("deep learning",           (420, 345), (36, 22), 15, 52, "c6"),
-    ("computer vision",         (335, 400), (30, 16), -20, 36, "c7"),
-    ("books",                   (75, 375),  (22, 16), 0, 26, "c8"),
-]
+
+# ----------------------------------------------------------------------------- Fig. 1: papers, clustered by lab
+
+# Hand-placed "cell states" per lab so the plot reads like a real UMAP.
+# blob = (cx, cy, sx, sy, angle°, n_dots)
+LAB_SHAPES = {
+    "tsankov": {
+        "blobs": [(365, 118, 40, 19, -15, 150), (425, 168, 28, 20, 35, 105),
+                  (330, 178, 24, 14, 15, 75), (398, 212, 16, 11, 0, 40)],
+        "label": (372, 56),
+    },
+    "de": {
+        "blobs": [(128, 158, 32, 16, 35, 115), (172, 212, 30, 15, 52, 100),
+                  (205, 272, 28, 17, 75, 100), (112, 268, 21, 14, -10, 60),
+                  (250, 316, 15, 10, 20, 35)],
+        "label": (96, 98),
+    },
+    "ahmed": {
+        "blobs": [(392, 322, 30, 17, -12, 105), (448, 350, 19, 12, 25, 60),
+                  (346, 356, 13, 9, 0, 30)],
+        "label": (420, 408),
+    },
+}
 
 
-def embedding_svg(seed: int = 7) -> Markup:
-    """A fake, deterministic UMAP whose 'cell types' are my research interests."""
+def lab_embedding_svg(labs: list[dict], seed: int = 11) -> Markup:
     rnd = random.Random(seed)
-    w, h = 500, 460
-    parts = [
-        f'<svg class="embed" viewBox="0 0 {w} {h}" role="img" '
-        f'aria-label="A playful scatter plot in the style of a single-cell UMAP, '
-        f'with clusters labelled by research interests.">'
-    ]
-    labels = []
-    for ci, (label, (cx, cy), (sx, sy), ang, n, col) in enumerate(EMBED_CLUSTERS):
-        a = math.radians(ang)
-        parts.append(f'<g class="cl" style="--c:var(--{col});--i:{ci}">')
-        for _ in range(n):
-            # gaussian blob with a slight banana bend, like real embeddings
-            u, v = rnd.gauss(0, 0.72), rnd.gauss(0, 0.72)
-            u += 0.18 * v * v
-            x = cx + (u * sx) * math.cos(a) - (v * sy) * math.sin(a)
-            y = cy + (u * sx) * math.sin(a) + (v * sy) * math.cos(a)
-            r = rnd.uniform(1.6, 3.0)
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/>')
-        parts.append("</g>")
-        labels.append((label, cx, cy - sy * 1.5 - 4, col))
-    # stragglers / doublets
-    parts.append('<g class="cl stray" style="--c:var(--muted);--i:8">')
-    for _ in range(40):
-        parts.append(
-            f'<circle cx="{rnd.uniform(30, w - 30):.1f}" cy="{rnd.uniform(40, h - 30):.1f}" '
-            f'r="{rnd.uniform(1.2, 2.2):.1f}"/>'
+    w, h = 520, 440
+    out = [f'<svg class="embed" viewBox="0 0 {w} {h}" role="group" '
+           f'aria-label="Scatter plot in the style of a single-cell UMAP. Each cluster is a lab; '
+           f'select one to list its papers.">']
+    for i, lab in enumerate(labs):
+        shape = LAB_SHAPES.get(lab["id"]) or {
+            "blobs": [(80 + 140 * i, 220, 30, 18, 0, 120)], "label": (80 + 140 * i, 170)}
+        n_papers = len(lab["papers"])
+        plural = "s" if n_papers != 1 else ""
+        out.append(
+            f'<g class="cl" data-lab="{lab["id"]}" style="--c:{lab["css_color"]};--i:{i}" '
+            f'tabindex="0" role="button" aria-label="{html.escape(lab["name"])}: {n_papers} paper{plural}">'
         )
-    parts.append("</g>")
-    for label, x, y, col in labels:
-        parts.append(
-            f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="middle" '
-            f'style="--c:var(--{col})">{html.escape(label)}</text>'
-        )
-    parts.append(
-        f'<text class="axis" x="14" y="{h - 10}">UMAP 1 →</text>'
-        f'<text class="axis" x="14" y="{h - 26}" transform="rotate(-90 14 {h - 26})">UMAP 2 →</text>'
+        for cx, cy, sx, sy, ang, n in shape["blobs"]:
+            # invisible hit area so hovering between dots doesn't flicker
+            out.append(f'<ellipse class="hit" cx="{cx}" cy="{cy}" rx="{sx * 1.9:.0f}" '
+                       f'ry="{sy * 1.9:.0f}" transform="rotate({ang} {cx} {cy})"/>')
+            a = math.radians(ang)
+            for _ in range(n):
+                u, v = rnd.gauss(0, 0.7), rnd.gauss(0, 0.7)
+                u += 0.16 * v * v  # slight banana bend, like real embeddings
+                x = cx + u * sx * math.cos(a) - v * sy * math.sin(a)
+                y = cy + u * sx * math.sin(a) + v * sy * math.cos(a)
+                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rnd.uniform(1.3, 2.4):.1f}"/>')
+        lx, ly = shape["label"]
+        out.append(f'<text class="lab-name" x="{lx}" y="{ly}" text-anchor="middle">'
+                   f'{html.escape(lab["name"])}</text>')
+        out.append(f'<text class="lab-sub" x="{lx}" y="{ly + 15}" text-anchor="middle">'
+                   f'{n_papers} paper{plural}</text>')
+        out.append("</g>")
+    out.append('<g class="stray">')
+    for _ in range(14):
+        out.append(f'<circle cx="{rnd.uniform(30, w - 30):.1f}" cy="{rnd.uniform(40, h - 40):.1f}" '
+                   f'r="{rnd.uniform(1, 1.8):.1f}"/>')
+    out.append("</g>")
+    out.append(f'<text class="axis" x="16" y="{h - 8}">UMAP 1 →</text>'
+               f'<text class="axis" x="16" y="{h - 24}" transform="rotate(-90 16 {h - 24})">UMAP 2 →</text>')
+    out.append("</svg>")
+    return Markup("".join(out))
+
+
+# ----------------------------------------------------------------------------- book spines (SVG)
+
+SPINE_W, SPINE_H = 46, 220
+
+
+def _star(cx: float, cy: float, r: float) -> str:
+    pts = []
+    for k in range(10):
+        rad = r if k % 2 == 0 else r * 0.45
+        a = math.radians(-90 + k * 36)
+        pts.append(f"{cx + rad * math.cos(a):.1f},{cy + rad * math.sin(a):.1f}")
+    return f'<polygon class="orn" points="{" ".join(pts)}"/>'
+
+
+def _split_title(t: str, one_line_max: int = 17) -> list[str]:
+    if len(t) <= one_line_max or " " not in t:
+        return [t]
+    mid = len(t) / 2
+    i = min((i for i, c in enumerate(t) if c == " "), key=lambda i: abs(i - mid))
+    return [t[:i], t[i + 1:]]
+
+
+def spine_svg(b: dict) -> Markup:
+    """One book spine. Look depends on genre; all spines share size and palette."""
+    W, H, cx = SPINE_W, SPINE_H, SPINE_W / 2
+    genre = b.get("genre", "literary")
+    five = b.get("rating") == 5
+    p = [f'<svg class="spine-art" viewBox="0 0 {W} {H}" aria-hidden="true">',
+         f'<rect class="base" width="{W}" height="{H}" rx="2"/>',
+         f'<rect width="{W}" height="{H}" rx="2" fill="url(#cloth)"/>']
+
+    def rules(*ys):
+        for y in ys:
+            p.append(f'<rect class="orn" x="3" y="{y}" width="{W - 6}" height="1.3"/>')
+
+    if genre == "fantasy":          # green cloth, orange double rules + emblem
+        rules(11, 15, 199, 203)
+        p.append(_star(cx, 29, 6) if five else f'<path class="orn" d="M{cx} 23l5 6-5 6-5-6z"/>')
+        region = (42, 190)
+    elif genre == "scifi":          # black, solid orange caps
+        p.append(f'<rect class="orn" width="{W}" height="26" rx="2"/>')
+        p.append(f'<rect class="orn" y="196" width="{W}" height="24" rx="2"/>')
+        if five:
+            p.append(f'<g class="on-orn">{_star(cx, 13, 6)}</g>')
+        else:
+            p.append(f'<circle class="ring" cx="{cx}" cy="13" r="4.5"/>')
+        region = (32, 190)
+    elif genre == "philosophy":     # orange leather, raised bands
+        for y in (16, 40, 176, 198):
+            p.append(f'<rect x="0" y="{y}" width="{W}" height="6" fill="url(#ridge)"/>')
+        if five:
+            p.append(f'<g class="on-orn">{_star(cx, 31, 5)}</g>')
+        region = (50, 172)
+    else:                           # literary: white, black title, orange rules
+        rules(11, 15, 199, 203)
+        if five:
+            p.append(_star(cx, 27, 5.5))
+        region = (38, 192)
+
+    lines = _split_title(b["title"])
+    a, z = region
+    avail = z - a - 4
+    mid = (a + z) / 2
+    longest = max(len(line) for line in lines)
+    fs = max(7.0, min(12.5, avail / (longest * 0.5)))
+    xs = [cx] if len(lines) == 1 else [cx + fs * 0.6, cx - fs * 0.6]
+    for line, x in zip(lines, xs):
+        fit = (f' textLength="{avail}" lengthAdjust="spacingAndGlyphs"'
+               if len(line) * 0.52 * fs > avail else "")
+        # rotate(90): screen x = -Y, screen y = X  → text reads top-to-bottom
+        p.append(f'<text class="t" x="{mid:.1f}" y="{-x:.1f}" transform="rotate(90)" '
+                 f'text-anchor="middle" dominant-baseline="central" font-size="{fs:.1f}"{fit}>'
+                 f'{html.escape(line)}</text>')
+
+    surname = b["author"].split()[-1].upper()
+    p.append(f'<text class="au" x="{cx}" y="211.5" text-anchor="middle">{html.escape(surname)}</text>')
+    p.append(f'<rect width="{W}" height="{H}" rx="2" fill="url(#round)"/>')
+    p.append("</svg>")
+    return Markup("".join(p))
+
+
+def bookend_svg(label: str) -> Markup:
+    return Markup(
+        '<svg class="bookend-art" viewBox="0 0 26 120" aria-hidden="true">'
+        '<rect x="1" y="1" width="24" height="118" rx="2" class="be-body"/>'
+        f'<text x="60" y="-13" transform="rotate(90)" text-anchor="middle" '
+        f'dominant-baseline="central" class="be-text">{html.escape(label)}</text>'
+        "</svg>"
     )
-    parts.append("</svg>")
-    return Markup("".join(parts))
 
 
 # ----------------------------------------------------------------------------- content loaders
@@ -159,7 +271,6 @@ def load_notes(include_drafts: bool) -> list[dict]:
         if fm.get("draft") and not include_drafts:
             continue
         slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", p.stem)
-        words = len(re.findall(r"\w+", body))
         notes.append({
             **fm,
             "slug": slug,
@@ -168,7 +279,7 @@ def load_notes(include_drafts: bool) -> list[dict]:
             "tags": fm.get("tags") or [],
             "paper": fm.get("paper") or {},
             "html": render_md(body),
-            "minutes": max(1, round(words / 220)),
+            "minutes": max(1, round(len(re.findall(r"\w+", body)) / 220)),
         })
     notes.sort(key=lambda n: n["date"], reverse=True)
     for i, n in enumerate(notes):
@@ -187,65 +298,57 @@ GENRES = {
 
 def load_books() -> dict:
     books = load_yaml("books.yaml") or []
+    for i, b in enumerate(books):
+        b["read_date"], b["read_label"] = parse_read(b.get("read"))
+        b["order"] = i
+        b["genre"] = b.get("genre", "literary")
+        b["genre_label"] = GENRES.get(b["genre"], "Other")
+        b["svg"] = spine_svg(b)
+    by_year = defaultdict(list)
     for b in books:
-        b["read"] = as_date(b.get("read"))
-        h = stable_hash(b["title"])
-        b["height"] = 150 + h % 60                                 # px
-        b["width"] = max(30, min(52, 18 + len(b["title"]) * 0.9))  # px
-        b["shade"] = (h >> 8) % 5                                  # 0-4 tonal variation
-        b["genre_label"] = GENRES.get(b.get("genre"), "Other")
-    shelves = defaultdict(list)
-    for b in books:
-        shelves[b["read"].year if b["read"] else None].append(b)
-    ordered = sorted((k for k in shelves if k), reverse=True)
-    shelf_list = [(str(y), sorted(shelves[y], key=lambda b: b["read"])) for y in ordered]
-    if None in shelves:
-        shelf_list.append(("Somewhere along the way", shelves[None]))
+        by_year[b["read_date"].year if b["read_date"] else None].append(b)
+    shelves = [
+        (str(y), sorted(by_year[y], key=lambda b: (b["read_date"], b["order"])), bookend_svg(str(y)))
+        for y in sorted((k for k in by_year if k), reverse=True)
+    ]
+    if None in by_year:
+        shelves.append(("Undated", by_year[None], bookend_svg("—")))
 
     rated = [b for b in books if b.get("rating")]
     authors = Counter(b["author"] for b in books)
-    genre_counts = Counter(b.get("genre", "other") for b in books)
-    recent = sorted((b for b in books if b["read"]), key=lambda b: b["read"], reverse=True)
+    genre_counts = Counter(b["genre"] for b in books)
     return {
         "all": books,
-        "shelves": shelf_list,
-        "recent": recent[:3],
+        "shelves": shelves,
         "stats": {
             "count": len(books),
             "five_star": sum(1 for b in rated if b["rating"] == 5),
             "avg": sum(b["rating"] for b in rated) / len(rated) if rated else 0,
             "top_author": authors.most_common(1)[0] if authors else None,
-            "genres": [
-                (k, GENRES.get(k, k), c, c / len(books) * 100)
-                for k, c in genre_counts.most_common()
-            ],
+            "genres": [(k, GENRES.get(k, k), c, c / len(books) * 100)
+                       for k, c in genre_counts.most_common()],
         },
     }
 
 
-# ----------------------------------------------------------------------------- feed
-
-def atom_feed(site: dict, notes: list[dict]) -> str:
-    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    entries = []
-    for n in notes[:20]:
-        link = site["url"] + n["url"]
-        updated = dt.datetime.combine(n["date"], dt.time(12), dt.timezone.utc).isoformat()
-        entries.append(
-            f"<entry><title>{html.escape(n['title'])}</title>"
-            f'<link href="{link}"/><id>{link}</id><updated>{updated}</updated>'
-            f"<summary>{html.escape(n.get('tldr', ''))}</summary></entry>"
-        )
-    return (
-        '<?xml version="1.0" encoding="utf-8"?>\n'
-        '<feed xmlns="http://www.w3.org/2005/Atom">'
-        f"<title>{html.escape(site['name'])} — Paper notes</title>"
-        f'<link href="{site["url"]}/notes/"/><link rel="self" href="{site["url"]}/feed.xml"/>'
-        f"<id>{site['url']}/</id><updated>{now}</updated>"
-        f"<author><name>{html.escape(site['name'])}</name></author>"
-        + "".join(entries)
-        + "</feed>\n"
-    )
+def load_research(site: dict) -> dict:
+    research = load_yaml("research.yaml")
+    me = research.get("me", site["name"])
+    labs = research.get("labs") or []
+    for lab in labs:
+        lab["css_color"] = PALETTE.get(lab.get("color"), "var(--white)")
+        lab["papers"] = []
+    by_id = {lab["id"]: lab for lab in labs}
+    for section in ("publications", "preprints", "talks", "posters"):
+        for item in research.get(section) or []:
+            item["authors_html"] = format_authors(item.get("authors", ""), me)
+            item["lab_info"] = by_id.get(item.get("lab"))
+            if section in ("publications", "preprints") and item["lab_info"]:
+                item["lab_info"]["papers"].append(item)
+    for lab in labs:
+        lab["papers"].sort(key=lambda p: p["year"], reverse=True)
+    research["labs_by_id"] = by_id
+    return research
 
 
 # ----------------------------------------------------------------------------- build
@@ -253,11 +356,7 @@ def atom_feed(site: dict, notes: list[dict]) -> str:
 def build(include_drafts: bool = False) -> None:
     t0 = time.time()
     site = load_yaml("site.yaml")
-    research = load_yaml("research.yaml")
-    me = research.get("me", site["name"])
-    for section in ("publications", "preprints", "talks", "posters"):
-        for item in research.get(section) or []:
-            item["authors_html"] = format_authors(item.get("authors", ""), me)
+    research = load_research(site)
     notes = load_notes(include_drafts)
     books = load_books()
 
@@ -269,43 +368,34 @@ def build(include_drafts: bool = False) -> None:
     )
     env.filters["md"] = render_md
     env.filters["date"] = lambda d, f="%b %-d, %Y": d.strftime(f) if d else ""
-    env.globals.update(
-        site=site,
-        year=dt.date.today().year,
-        build_id=str(int(t0)),
-        drafts=include_drafts,
-    )
+    env.globals.update(site=site, year=dt.date.today().year, build_id=str(int(t0)),
+                       labs_by_id=research["labs_by_id"])
 
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     for d in COPY_DIRS:
         if (ROOT / d).exists():
-            shutil.copytree(ROOT / d, OUT / d)
+            shutil.copytree(ROOT / d, OUT / d, ignore=shutil.ignore_patterns("download.*"))
 
     def page(template: str, dest: str, **ctx):
         path = OUT / dest
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(env.get_template(template).render(**ctx), encoding="utf-8")
 
-    all_tags = sorted({t for n in notes for t in n["tags"]})
     page("index.html", "index.html", nav="home", research=research,
-         notes=notes[:3], books=books, embed=embedding_svg())
+         embed=lab_embedding_svg(research.get("labs") or []))
     page("research.html", "research/index.html", nav="research", research=research,
          title="Research")
-    page("notes.html", "notes/index.html", nav="notes", notes=notes, tags=all_tags,
-         title="Paper notes")
+    page("notes.html", "notes/index.html", nav="notes", notes=notes,
+         tags=sorted({t for n in notes for t in n["tags"]}), title="Paper notes")
     for n in notes:
-        page("note.html", f"notes/{n['slug']}/index.html", nav="notes", note=n,
-             title=n["title"])
-    page("books.html", "books/index.html", nav="books", books=books, genres=GENRES,
-         title="Bookshelf")
+        page("note.html", f"notes/{n['slug']}/index.html", nav="notes", note=n, title=n["title"])
+    page("books.html", "books/index.html", nav="books", books=books, title="Bookshelf")
     page("404.html", "404.html", nav=None, title="Not found")
-    (OUT / "feed.xml").write_text(atom_feed(site, [n for n in notes if not n.get("draft")]),
-                                  encoding="utf-8")
     (OUT / ".nojekyll").touch()
     print(f"built {len(notes)} notes, {books['stats']['count']} books "
-          f"→ {OUT.relative_to(ROOT)}/  ({(time.time() - t0) * 1000:.0f} ms)")
+          f"→ {OUT.relative_to(ROOT)}/  ({(time.time() - t0) * 1000:.0f} ms)", flush=True)
 
 
 def serve(port: int = 8000) -> None:
@@ -313,9 +403,7 @@ def serve(port: int = 8000) -> None:
     import http.server
 
     build(include_drafts=True)
-    watched = [ROOT / d for d in ("content", "templates", "static", "images", "cv")] + [
-        Path(__file__)
-    ]
+    watched = [ROOT / d for d in ("content", "templates", "static", "images", "cv")] + [Path(__file__)]
 
     def snapshot():
         files = []
@@ -333,13 +421,18 @@ def serve(port: int = 8000) -> None:
                 try:
                     build(include_drafts=True)
                 except Exception as e:  # keep serving on template typos
-                    print(f"build failed: {e!r}")
+                    print(f"build failed: {e!r}", flush=True)
 
     threading.Thread(target=watch, daemon=True).start()
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, format, *args):  # noqa: A002 - silence request logs
+            pass
+
+    handler = functools.partial(Quiet, directory=str(OUT))
     http.server.ThreadingHTTPServer.allow_reuse_address = True
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-        print(f"serving http://localhost:{port}  (drafts shown, Ctrl+C to stop)")
+        print(f"serving http://localhost:{port}  (drafts shown, Ctrl+C to stop)", flush=True)
         httpd.serve_forever()
 
 

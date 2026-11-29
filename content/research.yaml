@@ -2,9 +2,28 @@
 #
 # Author strings: write your own name exactly as `me` below and it gets bolded.
 #   *  = equal contribution     † = corresponding author
-# `selected: true` puts a paper on the home page.
+# `lab:` puts a paper into that lab's cluster on the home-page UMAP.
 
 me: Vignesh V. Venkat
+
+# Each lab becomes one cluster in the home-page UMAP (Fig. 1).
+# color: orange | white | green  (the only colours the site uses)
+labs:
+  - id: tsankov
+    name: Tsankov Lab
+    place: Icahn School of Medicine at Mount Sinai
+    years: 2025 – now
+    color: orange
+  - id: de
+    name: De Lab
+    place: Rutgers Cancer Institute
+    years: 2023 – now
+    color: white
+  - id: ahmed
+    name: Ahmed Lab
+    place: Rutgers Institute for Health
+    years: 2022 – 2023
+    color: green
 
 publications:
   - title: Coordinated micro-environmental state changes are linked to an increase in aggressiveness in lung carcinomas
@@ -13,7 +32,7 @@ publications:
     year: 2026
     status: accepted · bioRxiv 2024
     tag: OncoTerrain
-    selected: true
+    lab: de
     summary: >
       A transcriptomic framework that tracks malignancy-associated cell states across
       single-cell, spatial and bulk data, and links them to aggressive niches and patient risk.
@@ -24,7 +43,7 @@ publications:
     authors: "Ke Xu*, Grace S. Kim*, Atharva Bhagwat*, Sepideh E. Meimand, Vignesh V. Venkat, …, & Alexander M. Tsankov†"
     venue: Nature Communications
     year: 2026
-    selected: true
+    lab: tsankov
     summary: >
       A single-cell and spatial atlas of how the human lung ages, including a cellular
       "clock" of the parenchyma.
@@ -38,7 +57,7 @@ publications:
     authors: "Vignesh V. Venkat*, Habiba Abdelhalim*, …, & Zeeshan Ahmed†"
     venue: Genomics
     year: 2023
-    selected: true
+    lab: ahmed
     links:
       paper: https://doi.org/10.1016/j.ygeno.2023.110584
 
@@ -46,6 +65,7 @@ publications:
     authors: "Habiba Abdelhalim*, Asude Berber*, …, Vignesh V. Venkat, …, & Zeeshan Ahmed†"
     venue: Frontiers in Genetics
     year: 2022
+    lab: ahmed
     links:
       paper: https://doi.org/10.3389/fgene.2022.929736
 
@@ -54,6 +74,7 @@ preprints:
     authors: "Xiaoju Hu, Vignesh V. Venkat, …, & Subhajyoti De†"
     venue: bioRxiv
     year: 2024
+    lab: de
     links:
       preprint: https://doi.org/10.1101/2024.11.11.623122
 
@@ -63,23 +84,36 @@ projects:
       Annotates malignancy-associated cell states across single-cell, spatial and bulk
       RNA-seq, and connects microenvironmental states to aggressive spatial niches and
       survival-based risk in early-stage lung cancer.
-    tags: [single-cell, spatial, survival]
+    links:
+      github: https://github.com/Viggyvenkat/OncoTerrain
+    packages: [scanpy, gseapy, pytorch-tabnet, scikit-learn, umap-learn, python-igraph, CellChat, copyKAT]
+    skills: [single-cell RNA-seq, spatial transcriptomics, pathway scoring, survival analysis, tabular deep learning]
+
   - name: EON
     blurb: >
       Transformer-ensemble computer-vision models that predict conserved, pan-carcinoma
       cellular states (derived with NMF) directly from tissue images.
-    tags: [computer vision, histology, transformers]
+    links: {}          # add {github: ...} when the code is public
+    packages: []       # TODO: e.g. PyTorch, timm, …
+    skills: [vision transformers, model ensembling, NMF, histopathology imaging]
+
   - name: Hygieia
     blurb: >
       A portable AI/ML pipeline for fast analysis of bulk RNA-seq data, built for
       downstream genomic and translational research.
-    tags: [pipeline, bulk RNA-seq, ML]
+    links:
+      pypi: https://pypi.org/project/hygieia/
+    packages: [pandas, scikit-learn, matplotlib, seaborn]
+    skills: [feature selection, disease prediction, bulk RNA-seq, clinical + genomic data]
 
 talks:
-  - title: OncoTerrain (presented as Oncoordinate) captures microenvironmental state dynamics and identifies aggressive niches in tumors
-    authors: "Vignesh V. Venkat et al."
-    venue: International Conference on Intelligent Biology and Medicine · Buffalo, NY
+  - title: Oncoordinate captures microenvironmental state dynamics and identifies aggressive niches in tumors
+    authors: "Vignesh V. Venkat & Subhajyoti De†"
+    venue: ICIBM 2026 · University at Buffalo, NY · oral talk
     year: 2026
+    links:
+      program: https://icibm2026.iaibm.org/assets/ICIBM2026_Program_Schedule.pdf#page=6
+      abstract: https://icibm2026.iaibm.org/assets/ICIBM2026_Program_Book.pdf#page=64
 
 posters:
   - title: Human cellular clock of the aging lung parenchyma
@@ -88,7 +122,7 @@ posters:
     year: 2026
   - title: OncoTerrain (presented as MESAM) tracks multi-scale changes in tissue microenvironment across different stages of lung cancer development
     authors: "Vignesh V. Venkat, et al."
-    venue: Mechanisms and Models of Cancer, Cold Spring Harbor Laboratory
+    venue: Mechanisms and Models of Cancer · Cold Spring Harbor Laboratory
     year: 2024
   - title: "Hygieia: AI/ML pipeline integrating healthcare and genomics data to investigate genes associated with targeted disorders and predict disease"
     authors: "William Degroat, Vignesh V. Venkat, et al."
@@ -96,9 +130,11 @@ posters:
     year: 2023
 
 service:
-  - "Reviewer — Signal Transduction and Targeted Therapy (2026), BMC Genomics (2026), NAR Cancer (2025)"
+  - { year: 2026, what: Signal Transduction and Targeted Therapy, role: Reviewer }
+  - { year: 2026, what: BMC Genomics, role: Reviewer }
+  - { year: 2025, what: NAR Cancer, role: Reviewer }
 
 awards:
-  - "Most Innovative Award — News Corp Global Hackathon, 2023"
-  - "Dean's List — Rutgers University, School of Arts and Sciences, 2024"
-  - "Road to Silicon Valley Program — Rutgers Business School, 2021–2025"
+  - { year: 2024, what: "Dean's List", role: "Rutgers University, School of Arts and Sciences" }
+  - { year: 2023, what: Most Innovative Award, role: News Corp Global Hackathon }
+  - { year: 2021–25, what: Road to Silicon Valley Program, role: Rutgers Business School }

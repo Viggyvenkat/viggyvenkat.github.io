@@ -1,7 +1,7 @@
 # Your bookshelf. Transcribed from Goodreads (Read shelf, Nov 2026).
 #
 #   rating: 1-5, or leave it out if you haven't rated it
-#   read:   YYYY-MM-DD, or leave it out if you don't remember
+#   read:   YYYY-MM-DD, YYYY-MM, or just YYYY
 #   genre:  fantasy | scifi | literary | philosophy   (colors the spine)
 #   note:   optional one-liner that shows on hover. Fill these in over time!
 #   series: optional, groups books visually
@@ -32,8 +32,8 @@
 - { title: The Dragon Reborn, author: Robert Jordan, rating: 5, read: 2024-04-22, genre: fantasy, series: The Wheel of Time }
 - { title: The Shadow Rising, author: Robert Jordan, rating: 5, read: 2024-06-10, genre: fantasy, series: The Wheel of Time }
 - { title: The Fires of Heaven, author: Robert Jordan, rating: 5, read: 2024-07-30, genre: fantasy, series: The Wheel of Time }
-- { title: Foundation, author: Isaac Asimov, rating: 5, genre: scifi, series: Foundation }
-- { title: Foundation and Empire, author: Isaac Asimov, rating: 5, genre: scifi, series: Foundation }
+- { title: Foundation, author: Isaac Asimov, rating: 5, read: 2025, genre: scifi, series: Foundation }
+- { title: Foundation and Empire, author: Isaac Asimov, rating: 5, read: 2025, genre: scifi, series: Foundation }
 - { title: Second Foundation, author: Isaac Asimov, rating: 3, read: 2025-01-17, genre: scifi, series: Foundation }
 - { title: East of Eden, author: John Steinbeck, read: 2026-11-29, genre: literary }
-- { title: For Whom the Bell Tolls, author: Ernest Hemingway, genre: literary }
+- { title: For Whom the Bell Tolls, author: Ernest Hemingway, read: 2026, genre: literary }

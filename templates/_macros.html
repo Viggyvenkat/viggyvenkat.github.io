@@ -9,11 +9,12 @@
       {% if p.tag %}<span class="pill">{{ p.tag }}</span>{% endif %}
     </h3>
     <p class="pub-authors">{{ p.authors_html }}</p>
-    <p class="pub-venue"><em>{{ p.venue }}</em>{% if p.status %} · {{ p.status }}{% endif %}</p>
+    <p class="pub-venue"><em>{{ p.venue }}</em>{% if p.status %} · {{ p.status }}{% endif %}
+      {% if p.lab_info %}<span class="lab-chip" style="--c:{{ p.lab_info.css_color }}"><i></i>{{ p.lab_info.name }}</span>{% endif %}</p>
     {% if show_summary and p.summary %}<p class="pub-summary">{{ p.summary }}</p>{% endif %}
     {% if p.links %}
     <p class="pub-links">
-      {% for k, v in p.links.items() %}<a href="{{ v }}">{{ k }}</a>{% endfor %}
+      {% for k, v in p.links.items() %}<a href="{{ v }}">{{ k }}{% if v.split('#')[0].endswith('.pdf') %} · pdf{% endif %}</a>{% endfor %}
     </p>
     {% endif %}
   </div>
@@ -23,6 +24,14 @@
 {% macro stars(n) -%}
 <span class="stars" aria-label="{{ n }} out of 5 stars">{% for i in range(5) %}<span class="{{ 'on' if i < n else 'off' }}">★</span>{% endfor %}</span>
 {%- endmacro %}
+
+{% macro cv_list(items) %}
+<ul class="cv-list">
+  {% for s in items %}
+  <li><span class="when">{{ s.year }}</span><span class="what">{{ s.what }}</span><span class="role">{{ s.role }}</span></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
 
 {% macro note_item(n) %}
 <article class="note-item" data-tags="{{ n.tags | join(' ') }}">

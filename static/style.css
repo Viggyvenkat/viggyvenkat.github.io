@@ -134,15 +134,14 @@ nav[aria-label="Main"] a[aria-current="page"] { color: var(--ink); border-bottom
 .hero-fig figcaption { color: var(--muted); margin-top: .4rem; line-height: 1.5; }
 .hero-fig figcaption b { color: var(--ink-2); font-weight: 500; }
 .embed { width: 100%; height: auto; display: block; overflow: visible; }
-.embed .cl circle { fill: var(--c); opacity: 0; animation: dot-in .9s ease-out forwards; animation-delay: calc(var(--i) * 90ms + 150ms); transition: opacity .2s, r .2s; }
-.embed .cl.stray circle { animation-name: stray-in; }
-.embed text { font: 500 10.5px var(--mono); fill: var(--c); opacity: 0; animation: dot-in .6s 1.2s forwards; transition: opacity .2s; pointer-events: none; }
+.embed .cl circle { fill: var(--c); opacity: .72; animation: fade-in .9s ease-out backwards; animation-delay: calc(var(--i) * 90ms + 150ms); transition: opacity .2s, r .2s; }
+.embed .cl.stray circle { opacity: .35; }
+.embed text { font: 500 10.5px var(--mono); fill: var(--c); opacity: .75; animation: fade-in .6s 1.2s backwards; transition: opacity .2s; pointer-events: none; }
 .embed:hover text:not(.axis) { animation: none; opacity: .15; }
 .embed text.axis { fill: var(--muted); opacity: .8; font-size: 9px; }
 .embed:hover .cl circle { opacity: .18; }
 .embed .cl:hover circle { opacity: .95; }
-@keyframes dot-in { to { opacity: .72; } }
-@keyframes stray-in { to { opacity: .35; } }
+@keyframes fade-in { from { opacity: 0; } }
 /* labels appear on hover of their cluster — js toggles .show; also shown on wide screens by default */
 .embed:hover text.show, .embed text.show { opacity: 1; animation: none; }
 
