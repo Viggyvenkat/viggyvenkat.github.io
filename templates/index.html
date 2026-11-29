@@ -7,35 +7,36 @@
     <h1>{{ site.name }}</h1>
     <div class="bio">{{ site.bio | md }}</div>
     <p class="hero-links">
-      {% for l in site.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+      {% for l in site.links if l.hero is not false %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
       <a href="/{{ site.cv }}">CV ↗</a>
     </p>
   </div>
-
   <figure class="hero-fig">
     {{ embed }}
-    <figcaption><b>Fig. 1</b> My papers, clustered by the lab they came out of. Pick a cluster.</figcaption>
-    <div class="lab-legend" role="group" aria-label="Labs">
+    <div class="lab-side">
+      <figcaption><b>Fig. 1</b> My papers, clustered by the lab they came out of. Pick a cluster.</figcaption>
+      <div class="lab-legend" role="group" aria-label="Labs">
+        {% for lab in research.labs %}
+        <button type="button" data-lab="{{ lab.id }}" style="--c:{{ lab.css_color }}" aria-pressed="false">
+          <i></i>{{ lab.name }}<span>{{ lab.papers | length }}</span>
+        </button>
+        {% endfor %}
+      </div>
       {% for lab in research.labs %}
-      <button type="button" data-lab="{{ lab.id }}" style="--c:{{ lab.css_color }}" aria-pressed="false">
-        <i></i>{{ lab.name }}<span>{{ lab.papers | length }}</span>
-      </button>
+      <div class="lab-panel" data-lab="{{ lab.id }}" style="--c:{{ lab.css_color }}" hidden>
+        <p class="lab-meta"><b>{{ lab.name }}</b> · {{ lab.place }} · {{ lab.years }}</p>
+        <ol>
+          {% for p in lab.papers %}
+          {% set url = (p.links or {}).paper or (p.links or {}).preprint %}
+          <li>
+            {% if url %}<a href="{{ url }}">{{ p.title }}</a>{% else %}<span class="t">{{ p.title }}</span>{% endif %}
+            <span class="v"><em>{{ p.venue }}</em> · {{ p.year }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
       {% endfor %}
     </div>
-    {% for lab in research.labs %}
-    <div class="lab-panel" data-lab="{{ lab.id }}" style="--c:{{ lab.css_color }}" hidden>
-      <p class="lab-meta"><b>{{ lab.name }}</b> · {{ lab.place }} · {{ lab.years }}</p>
-      <ol>
-        {% for p in lab.papers %}
-        {% set url = (p.links or {}).paper or (p.links or {}).preprint %}
-        <li>
-          {% if url %}<a href="{{ url }}">{{ p.title }}</a>{% else %}<span class="t">{{ p.title }}</span>{% endif %}
-          <span class="v"><em>{{ p.venue }}</em> · {{ p.year }}</span>
-        </li>
-        {% endfor %}
-      </ol>
-    </div>
-    {% endfor %}
   </figure>
 </section>
 
@@ -49,7 +50,7 @@
       <div>
         <b>{{ p.what }}</b> <span class="where">· {{ p.where }}</span>
         {% if p.note %}<p>{{ p.note }}</p>{% endif %}
-        {% if p.thesis %}<p class="thesis"><span class="label">Thesis</span>{{ p.thesis }}</p>{% endif %}
+        {% if p.thesis %}<p class="thesis"><span class="label">Thesis</span>{{ p.thesis | mdi }}</p>{% endif %}
       </div>
     </li>
     {% endfor %}

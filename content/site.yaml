@@ -8,20 +8,13 @@ cv: cv/Resume.pdf
 
 # Shown under your name on the home page. Markdown is allowed.
 bio: |
-  I study how tissues change with **aging** and **cancer**, using single-cell and
-  spatial transcriptomics, machine learning, and a lot of careful plotting.
-
-  M.S. at the **Icahn School of Medicine at Mount Sinai**, training under
-  Professor Alexander M. Tsankov, PhD.
-
-  B.S. at **Rutgers University, New Brunswick**, training under Professor Subhajyoti De.
-
-  My research encompasses studying the intersection of lung biology & machine learning.
+  I study how tissues change with **aging** and **cancer**, using single-cell and spatial
+  transcriptomics, and machine learning. I am primarily focused on **lung biology** at the moment.
 
 links:
   - { label: Email,          url: "mailto:vignesh.v2003@gmail.com" }
   - { label: Google Scholar, url: "https://scholar.google.com/citations?user=O3OaZJMAAAAJ&hl=en" }
-  - { label: ORCID,          url: "https://orcid.org/0009-0001-9847-7741" }
+  - { label: ORCID,          url: "https://orcid.org/0009-0001-9847-7741", hero: false }   # footer only
   - { label: GitHub,         url: "https://github.com/Viggyvenkat" }
   - { label: LinkedIn,       url: "https://www.linkedin.com/in/vv-venkat" }
 
@@ -34,14 +27,13 @@ path:
   - when: 2025 – now
     what: M.S., Biomedical Data Science
     where: Icahn School of Medicine at Mount Sinai
-    note: Graduate researcher, Tsankov Lab · NIH SenNet consortium
-    thesis: Spatial and disease-related dynamics of lung senescence-marker-associated programs (CDKN1A vs. CDKN2A niches with 10x Xenium)
+    note: Training under Professor Alexander M. Tsankov, PhD · NIH SenNet consortium
+    thesis: Spatial and disease-related dynamics of lung senescence-marker-associated programs (*CDKN1A* vs. *CDKN2A* niches with 10x Xenium)
     lab: tsankov
     current: true
   - when: 2023 – now
     what: Research Assistant
     where: De Lab, Rutgers Cancer Institute
-    note: Built OncoTerrain and EON
     lab: de
     current: true
   - when: 2023
@@ -51,9 +43,9 @@ path:
   - when: 2022 – 2023
     what: Research Assistant
     where: PROMiS Lab, Rutgers Institute for Health
-    note: Built Hygieia
     lab: ahmed
     color: white          # dot colour on the path (orange | white | green); defaults to the lab's
   - when: 2021 – 2025
     what: B.S., Computer Science & Cognitive Science
     where: Rutgers University, New Brunswick
+    note: Trained under Professor Subhajyoti De

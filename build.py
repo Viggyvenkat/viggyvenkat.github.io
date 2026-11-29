@@ -367,6 +367,8 @@ def build(include_drafts: bool = False) -> None:
         lstrip_blocks=True,
     )
     env.filters["md"] = render_md
+    # inline Markdown (no wrapping <p>), e.g. *gene names* in short fields
+    env.filters["mdi"] = lambda t: Markup(re.sub(r"^<p>(.*)</p>$", r"\1", str(render_md(t)), flags=re.S))
     env.filters["date"] = lambda d, f="%b %-d, %Y": d.strftime(f) if d else ""
     env.globals.update(site=site, year=dt.date.today().year, build_id=str(int(t0)),
                        labs_by_id=research["labs_by_id"])

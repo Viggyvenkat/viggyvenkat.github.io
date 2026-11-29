@@ -27,7 +27,7 @@ labs:
 
 publications:
   - title: Coordinated micro-environmental state changes are linked to an increase in aggressiveness in lung carcinomas
-    authors: "Vignesh V. Venkat†, …, & Subhajyoti De†"
+    authors: "Vignesh V. Venkat†, Xiaoju Hu, Antara Biswas, Ahan Shankwalkar, Ankit Saxena, Jyoti Malhotra, Gregory Riedlinger, & Subhajyoti De†"
     venue: Communications Biology
     year: 2026
     status: accepted · bioRxiv 2024
@@ -40,7 +40,7 @@ publications:
       paper: https://doi.org/10.1038/s42003-026-11499-9
 
   - title: Cellular hallmarks and aging clock of the human lung parenchyma
-    authors: "Ke Xu*, Grace S. Kim*, Atharva Bhagwat*, Sepideh E. Meimand, Vignesh V. Venkat, …, & Alexander M. Tsankov†"
+    authors: "Ke Xu*, Grace S. Kim*, Atharva Bhagwat*, Sepideh E. Meimand, Vignesh V. Venkat, Giang Pham, Jing Zhang, Jamshid Abdul-Ghafar, Mohamad D. Bairakdar, Komal Dolasia, Isha R. Sahasrabudhe, Alter Klausner, Yijia Chen, Thinh T. Nguyen, Bruno Giotti, Rachel Brody, So-Jin Kim, Jaymin J. Kathiriya, Daniel J. Puleston, Patty J. Lee, & Alexander M. Tsankov†"
     venue: Nature Communications
     year: 2026
     lab: tsankov
@@ -54,7 +54,7 @@ publications:
       Investigating genes associated with heart failure, atrial fibrillation, and other
       cardiovascular diseases, and predicting disease using machine learning techniques
       for translational research and precision medicine
-    authors: "Vignesh V. Venkat*, Habiba Abdelhalim*, …, & Zeeshan Ahmed†"
+    authors: "Vignesh V. Venkat*, Habiba Abdelhalim*, William DeGroat, Saman Zeeshan, & Zeeshan Ahmed†"
     venue: Genomics
     year: 2023
     lab: ahmed
@@ -62,7 +62,7 @@ publications:
       paper: https://doi.org/10.1016/j.ygeno.2023.110584
 
   - title: "Hygieia: AI/ML pipeline integrating healthcare and genomics data to investigate genes associated with targeted disorders and predict disease"
-    authors: "William Degroat, Vignesh V. Venkat, William Pierre-Louis, Habiba Abdelhalim, & Zeeshan Ahmed†"
+    authors: "William DeGroat, Vignesh V. Venkat, William Pierre-Louis, Habiba Abdelhalim, & Zeeshan Ahmed†"
     venue: Software Impacts
     year: 2023
     tag: Hygieia
@@ -71,7 +71,7 @@ publications:
       paper: https://www.sciencedirect.com/science/article/pii/S2665963823000301
 
   - title: Artificial Intelligence, Healthcare, Clinical Genomics, and Pharmacogenomics Approaches in Precision Medicine
-    authors: "Habiba Abdelhalim*, Asude Berber*, …, Vignesh V. Venkat, …, & Zeeshan Ahmed†"
+    authors: "Habiba Abdelhalim*, Asude Berber*, Mudassir Lodi, Rihi Jain, Achuth Nair, Anirudh Pappu, Kush Patel, Vignesh V. Venkat, Cynthia Venkatesan, Raghu Wable, Matthew Dinatale, Allyson Fu, Vikram Iyer, Ishan Kalove, Marc Kleyman, Joseph Koutsoutis, David Menna, Mayank Paliwal, Nishi Patel, Thirth Patel, Zara Rafique, Rothela Samadi, Roshan Varadhan, Shreyas Bolla, Sreya Vadapalli, & Zeeshan Ahmed†"
     venue: Frontiers in Genetics
     year: 2022
     lab: ahmed
@@ -80,7 +80,7 @@ publications:
 
 preprints:
   - title: Deconstructing evolutionary histories of complex genomic rearrangements in lung malignancies
-    authors: "Xiaoju Hu, Vignesh V. Venkat, …, & Subhajyoti De†"
+    authors: "Xiaoju Hu, Vignesh V. Venkat, Gregory Riedlinger, Zhiyuan Shen, Jyoti Malhotra, & Subhajyoti De†"
     venue: bioRxiv
     year: 2024
     lab: de
@@ -95,6 +95,7 @@ projects:
       survival-based risk in early-stage lung cancer.
     links:
       github: https://github.com/Viggyvenkat/OncoTerrain
+      pypi: https://pypi.org/project/oncoterrain/
     packages: [scanpy, gseapy, pytorch-tabnet, scikit-learn, umap-learn, python-igraph, CellChat, copyKAT]
     skills: [single-cell RNA-seq, spatial transcriptomics, pathway scoring, survival analysis, tabular deep learning]
 
@@ -102,9 +103,9 @@ projects:
     blurb: >
       Transformer-ensemble computer-vision models that predict conserved, pan-carcinoma
       cellular states (derived with NMF) directly from tissue images.
-    links: {}          # add {github: ...} when the code is public
-    packages: []       # TODO: e.g. PyTorch, timm, …
-    skills: [vision transformers, model ensembling, NMF, histopathology imaging]
+    links: {}          # github.com/Viggyvenkat/EON is private; add {github: ...} once it's public
+    packages: [PyTorch, timm, huggingface-hub, peft, tiatoolbox, OpenSlide, squidpy, pyUCell]
+    skills: [vision transformers, model ensembling, NMF cell states, whole-slide imaging]
 
   - name: Hygieia
     blurb: >
@@ -134,7 +135,7 @@ posters:
     venue: Mechanisms and Models of Cancer · Cold Spring Harbor Laboratory
     year: 2024
   - title: "Hygieia: AI/ML pipeline integrating healthcare and genomics data to investigate genes associated with targeted disorders and predict disease"
-    authors: "William Degroat, Vignesh V. Venkat, et al."
+    authors: "William DeGroat, Vignesh V. Venkat, et al."
     venue: MLCSB, ISMB · Lyon, France
     year: 2023
 

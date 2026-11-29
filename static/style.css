@@ -75,19 +75,18 @@ nav[aria-label="Main"] a[aria-current="page"] { color: var(--ink); border-bottom
 
 /* ---------------------------------------------------------------- hero */
 .hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start;
   padding-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 .portrait {
   width: 168px; height: 168px; border-radius: 50%; object-fit: cover; display: block;
-  margin-bottom: 1.6rem;
-  box-shadow: 0 0 0 5px var(--black), 0 0 0 6px var(--orange);
+  margin-bottom: 1.5rem; box-shadow: 0 0 0 5px var(--black), 0 0 0 6px var(--orange);
 }
-.hero h1 { margin-bottom: 1.1rem; }
-.bio p { margin: 0 0 .8rem; color: var(--ink-2); max-width: 34em; }
+.hero h1 { margin-bottom: 1rem; }
+.bio p { margin: 0 0 .8rem; color: var(--ink-2); max-width: 38em; font-size: 1.12rem; }
 .bio strong { color: var(--ink); font-weight: 600; }
-.hero-links { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: 1.3rem 0 0; }
+.hero-links { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: 1.2rem 0 0; }
 .hero-links a {
   font: .78rem var(--mono); text-decoration: none; color: var(--ink);
   border: 1px solid var(--rule); border-radius: 999px; padding: .32rem .8rem;
@@ -97,7 +96,7 @@ nav[aria-label="Main"] a[aria-current="page"] { color: var(--ink); border-bottom
 
 /* Fig. 1 — papers by lab */
 .hero-fig { margin: 0; }
-.hero-fig figcaption { color: var(--muted); margin-top: .2rem; }
+.hero-fig figcaption { color: var(--muted); margin-top: .3rem; }
 .hero-fig figcaption b { color: var(--ink); font-weight: 500; }
 .embed { width: 100%; height: auto; display: block; overflow: visible; }
 .embed .hit { fill: transparent; }
@@ -211,7 +210,7 @@ a.tag:hover { color: var(--orange); }
 .path b { font-weight: 600; }
 .path .where { color: var(--ink-2); }
 .path p { margin: .15rem 0 0; font-size: .93rem; color: var(--muted); }
-.path .thesis { margin-top: .6rem; padding: .6rem .9rem; border-left: 2px solid var(--green); background: var(--hush); color: var(--ink-2); font-style: italic; border-radius: 0 var(--radius) var(--radius) 0; }
+.path .thesis { margin-top: .6rem; padding: .6rem .9rem; border-left: 2px solid var(--green); background: var(--hush); color: var(--ink-2); border-radius: 0 var(--radius) var(--radius) 0; }
 .path .thesis .label { display: block; font-style: normal; font-size: .68rem; margin-bottom: .15rem; color: var(--green); }
 
 /* ---------------------------------------------------------------- interests */
