@@ -212,6 +212,8 @@ a.tag:hover { color: var(--orange); }
 .path p { margin: .15rem 0 0; font-size: .93rem; color: var(--muted); }
 .path .thesis { margin-top: .6rem; padding: .6rem .9rem; border-left: 2px solid var(--green); background: var(--hush); color: var(--ink-2); border-radius: 0 var(--radius) var(--radius) 0; }
 .path .thesis .label { display: block; font-style: normal; font-size: .68rem; margin-bottom: .15rem; color: var(--green); }
+.path .lab-link { display: inline-block; margin-left: .5rem; font: .72rem var(--mono); letter-spacing: .03em; text-decoration: none; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; padding: .05rem .55rem; vertical-align: 1px; transition: color .15s, border-color .15s; }
+.path .lab-link:hover { color: var(--orange); border-color: var(--orange); }
 .path .thesis a { color: var(--ink); text-decoration-color: var(--green); }
 .path .thesis a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .path .thesis-venue { color: var(--muted); font-size: .88rem; }

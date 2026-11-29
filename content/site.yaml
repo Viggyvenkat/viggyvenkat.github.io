@@ -31,11 +31,13 @@ path:
     thesis: Spatial and disease-related dynamics of lung senescence-marker-associated programs (*CDKN1A* vs. *CDKN2A* niches with 10x Xenium)
     lab: tsankov
     current: true
+    site: https://tsankovlab.com
   - when: 2023 – now
     what: Research Assistant
     where: De Lab, Rutgers Cancer Institute
     lab: de
     current: true
+    site: https://sjdlab.com
     note: Training under Professor Subhajyoti De
     capstone: Coordinated micro-environmental state changes are linked to an increase in aggressiveness in lung carcinomas 
   - when: 2023

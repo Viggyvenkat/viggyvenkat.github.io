@@ -49,7 +49,7 @@
       <span class="when">{{ p.when }}</span>
       <div>
         <b>{{ p.what }}</b> <span class="where">· {{ p.where }}</span>
-        {% if p.note %}<p>{{ p.note }}</p>{% endif %}
+        {% if p.note or p.site %}<p>{{ p.note }}{% if p.site %} <a class="lab-link" href="{{ p.site }}">{{ p.site | replace('https://', '') | replace('http://', '') | replace('www.', '') | trim('/') }} ↗</a>{% endif %}</p>{% endif %}
         {% for key, label in [('thesis', 'Thesis'), ('capstone', 'Capstone')] if p[key] %}
         {% set pub = pubs_by_title.get(p[key].strip().lower()) %}
         {% set url = pub and ((pub.links or {}).paper or (pub.links or {}).preprint) %}
