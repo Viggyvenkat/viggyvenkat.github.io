@@ -119,14 +119,14 @@ def embedding_svg(seed: int = 7) -> Markup:
         parts.append(f'<g class="cl" style="--c:var(--{col});--i:{ci}">')
         for _ in range(n):
             # gaussian blob with a slight banana bend, like real embeddings
-            u, v = rnd.gauss(0, 1), rnd.gauss(0, 1)
+            u, v = rnd.gauss(0, 0.72), rnd.gauss(0, 0.72)
             u += 0.18 * v * v
             x = cx + (u * sx) * math.cos(a) - (v * sy) * math.sin(a)
             y = cy + (u * sx) * math.sin(a) + (v * sy) * math.cos(a)
-            r = rnd.uniform(1.8, 3.4)
+            r = rnd.uniform(1.6, 3.0)
             parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/>')
         parts.append("</g>")
-        labels.append((label, cx, cy - sy * 1.9 - 6, col))
+        labels.append((label, cx, cy - sy * 1.5 - 4, col))
     # stragglers / doublets
     parts.append('<g class="cl stray" style="--c:var(--muted);--i:8">')
     for _ in range(40):

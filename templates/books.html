@@ -25,27 +25,25 @@
 
 <section class="wrap section">
   <div class="book-card" aria-live="polite">
-    <p class="hint">Pick a book off the shelf ↓</p>
+    <p class="hint">Pick a book off the shelf ↓ (newest on the left; dark blocks mark the year)</p>
   </div>
 
+  <div class="bookcase">
   {% for label, shelf in books.shelves %}
-  <div class="shelf">
-    <h2 class="shelf-label">{{ label }}</h2>
-    <div class="shelf-row">
-      {% for b in shelf %}
-      <button type="button"
-        class="spine g-{{ b.genre }} s{{ b.shade }}"
-        style="--h:{{ b.height }}px;--w:{{ b.width | round(1) }}px"
-        data-title="{{ b.title }}" data-author="{{ b.author }}"
-        data-rating="{{ b.rating or '' }}" data-read="{{ b.read | date('%B %Y') if b.read else '' }}"
-        data-genre="{{ b.genre_label }}" data-series="{{ b.series or '' }}" data-note="{{ b.note or '' }}">
-        <span class="spine-title">{{ b.title }}</span>
-        {% if b.rating == 5 %}<span class="spine-star" aria-hidden="true">★</span>{% endif %}
-      </button>
-      {% endfor %}
-    </div>
-  </div>
+    <div class="bookend" title="{{ label }}"><span>{{ label if label|length < 6 else '?' }}</span></div>
+    {% for b in shelf %}
+    <button type="button"
+      class="spine g-{{ b.genre }} s{{ b.shade }}"
+      style="--h:{{ b.height }}px;--w:{{ b.width | round(1) }}px"
+      data-title="{{ b.title }}" data-author="{{ b.author }}"
+      data-rating="{{ b.rating or '' }}" data-read="{{ b.read | date('%B %Y') if b.read else '' }}"
+      data-genre="{{ b.genre_label }}" data-series="{{ b.series or '' }}" data-note="{{ b.note or '' }}">
+      <span class="spine-title">{{ b.title }}</span>
+      {% if b.rating == 5 %}<span class="spine-star" aria-hidden="true">★</span>{% endif %}
+    </button>
+    {% endfor %}
   {% endfor %}
+  </div>
 
   <details class="book-list">
     <summary>See everything as a list</summary>
