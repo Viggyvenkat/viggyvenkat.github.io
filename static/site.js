@@ -1,32 +1,32 @@
-// Small progressive enhancements. Everything works without JS.
+// Small progressive enhancements. Content is readable without JS.
 (function () {
-  const root = document.documentElement;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  // ---- theme toggle (respects OS preference until you click)
-  document.querySelector(".theme-toggle")?.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    localStorage.setItem("theme", next);
-  });
-
-  // ---- UMAP: show a cluster's label while hovering it
+  // ---- Fig. 1: pick a lab cluster (or legend button) to list its papers
   const embed = document.querySelector(".embed");
   if (embed) {
-    const groups = [...embed.querySelectorAll("g.cl:not(.stray)")];
-    const labels = [...embed.querySelectorAll("text:not(.axis)")];
-    groups.forEach((g, i) => {
-      g.addEventListener("mouseenter", () => labels[i]?.classList.add("show"));
-      g.addEventListener("mouseleave", () => labels[i]?.classList.remove("show"));
+    const groups = [...embed.querySelectorAll("g.cl")];
+    const buttons = [...document.querySelectorAll(".lab-legend button")];
+    const panels = [...document.querySelectorAll(".lab-panel")];
+    const select = (id) => {
+      const next = embed.dataset.active === id ? "" : id; // click again to close
+      if (next) embed.dataset.active = next; else delete embed.dataset.active;
+      groups.forEach((g) => g.classList.toggle("active", g.dataset.lab === next));
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lab === next)));
+      panels.forEach((p) => (p.hidden = p.dataset.lab !== next));
+    };
+    groups.forEach((g) => {
+      g.addEventListener("click", () => select(g.dataset.lab));
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(g.dataset.lab); }
+      });
     });
-    // briefly reveal all labels once the dots have landed
-    setTimeout(() => labels.forEach((l) => l.classList.add("show")), 1100);
-    setTimeout(() => labels.forEach((l) => l.classList.remove("show")), 3600);
+    buttons.forEach((b) => b.addEventListener("click", () => select(b.dataset.lab)));
   }
 
   // ---- bookshelf: hover / tap a spine to see details
   const card = document.querySelector(".book-card");
   if (card) {
-    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const show = (b) => {
       document.querySelectorAll(".spine.active").forEach((s) => s.classList.remove("active"));
       b.classList.add("active");

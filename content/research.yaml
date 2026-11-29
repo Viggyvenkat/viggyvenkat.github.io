@@ -61,6 +61,15 @@ publications:
     links:
       paper: https://doi.org/10.1016/j.ygeno.2023.110584
 
+  - title: "Hygieia: AI/ML pipeline integrating healthcare and genomics data to investigate genes associated with targeted disorders and predict disease"
+    authors: "William Degroat, Vignesh V. Venkat, William Pierre-Louis, Habiba Abdelhalim, & Zeeshan Ahmed†"
+    venue: Software Impacts
+    year: 2023
+    tag: Hygieia
+    lab: ahmed
+    links:
+      paper: https://www.sciencedirect.com/science/article/pii/S2665963823000301
+
   - title: Artificial Intelligence, Healthcare, Clinical Genomics, and Pharmacogenomics Approaches in Precision Medicine
     authors: "Habiba Abdelhalim*, Asude Berber*, …, Vignesh V. Venkat, …, & Zeeshan Ahmed†"
     venue: Frontiers in Genetics

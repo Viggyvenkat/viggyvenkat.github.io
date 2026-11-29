@@ -44,7 +44,7 @@
   <ol class="path">
     {% for p in site.path %}
     {% set lab = labs_by_id.get(p.lab) %}
-    <li class="{{ 'current' if p.current }}" style="--c:{{ lab.css_color if lab else 'var(--white)' }}">
+    <li class="{{ 'current' if p.current }}" style="--c:{{ ('var(--' ~ p.color ~ ')') if p.color else (lab.css_color if lab else 'var(--white)') }}">
       <span class="when">{{ p.when }}</span>
       <div>
         <b>{{ p.what }}</b> <span class="where">· {{ p.where }}</span>
