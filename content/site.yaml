@@ -36,6 +36,8 @@ path:
     where: De Lab, Rutgers Cancer Institute
     lab: de
     current: true
+    note: Training under Professor Subhajyoti De
+    capstone: Coordinated micro-environmental state changes are linked to an increase in aggressiveness in lung carcinomas 
   - when: 2023
     what: Web/AI Intern
     where: News Corp Global Technology
@@ -48,4 +50,3 @@ path:
   - when: 2021 – 2025
     what: B.S., Computer Science & Cognitive Science
     where: Rutgers University, New Brunswick
-    note: Trained under Professor Subhajyoti De
