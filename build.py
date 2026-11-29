@@ -5,6 +5,7 @@ Tiny static-site generator for viggyvenkat.github.io.
     python build.py            # build into _site/
     python build.py serve      # build, serve on http://localhost:8000, rebuild on change
     python build.py --drafts   # include notes marked `draft: true` (serve does this by default)
+    python build.py add-playlist <Apple Music link> [...]   # press a playlist into content/music/
 
 Content lives in content/, HTML in templates/, CSS/JS in static/.
 """
@@ -13,6 +14,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import html
+import json
 import math
 import statistics
 import random
@@ -375,6 +377,288 @@ def load_research(site: dict) -> dict:
     return research
 
 
+# ----------------------------------------------------------------------------- music: playlists pressed to vinyl
+
+LABEL_COLORS = ["orange", "green", "white"]   # cycled by catalog number unless a playlist sets `color:`
+
+
+def parse_time(v) -> int:
+    """'3:29', '1:02:03' or plain seconds -> seconds. (Unquoted 3:29 already arrives as 209 from YAML.)"""
+    if v in (None, ""):
+        return 0
+    if isinstance(v, (int, float)):
+        return int(v)
+    secs = 0
+    for part in str(v).split(":"):
+        secs = secs * 60 + int(part)
+    return secs
+
+
+def fmt_time(s: int) -> str:
+    h, rem = divmod(int(s), 3600)
+    m, sec = divmod(rem, 60)
+    return f"{h}:{m:02d}:{sec:02d}" if h else f"{m}:{sec:02d}"
+
+
+def fmt_runtime(s: int) -> str:
+    h, m = divmod(round(s / 60), 60)
+    return f"{h} h {m} min" if h else f"{m} min"
+
+
+def join_artists(names: list[str]) -> str:
+    """['A'] -> 'A', ['A', 'B', 'C'] -> 'A, B & C' (Apple's own style)."""
+    if len(names) < 2:
+        return "".join(names)
+    return ", ".join(names[:-1]) + " & " + names[-1]
+
+
+def record_svg(r: dict) -> Markup:
+    """An LP for one playlist, read from the outside in. Each track is a band of grooves; a record's
+    groove pitch is constant, so a band's width is proportional to the track's length, as on real vinyl.
+    The glossy gaps between bands are the silences between tracks."""
+    uid, tracks = r["slug"], r["tracks"]
+    known = [t["seconds"] for t in tracks if t["seconds"]]
+    fill = statistics.median(known) if known else 1
+    secs = [t["seconds"] or fill for t in tracks]   # unknown lengths get a typical width
+    R_OUT, R_IN, R_LABEL = 95.0, 37.0, 33.0
+    n, span = len(secs), R_OUT - R_IN
+    gap = min(0.9, 0.25 * span / (n - 1)) if n > 1 else 0   # gaps never take more than a quarter
+    scale = (span - gap * (n - 1)) / (sum(secs) or 1)
+
+    label = html.escape(f'{r["title"]}: a record of {n} tracks, {r["runtime"]}')
+    p = [f'<svg class="vinyl" viewBox="-100 -100 200 200" role="img" aria-label="{label}">',
+         '<circle class="base" r="99"/><circle class="rim" r="98.6"/>']
+    bands, grooves, rr = [], [], R_OUT
+    for i, s in enumerate(secs):
+        w = s * scale
+        bands.append(f'<circle class="band" data-i="{i}" r="{rr - w / 2:.2f}" stroke-width="{w:.2f}"/>')
+        k = rr - 0.5
+        while k > rr - w + 0.25:
+            grooves.append(f'<circle r="{k:.2f}"/>')
+            k -= 1.15
+        rr -= w + gap
+    p += bands
+    p.append(f'<g class="grooves">{"".join(grooves)}</g>')
+
+    # the paper label: title curved over the top, catalog details curved under, hole in the middle
+    title = r["title"]
+    fs = max(4.2, min(6.6, 52 / (0.5 * max(len(title), 1))))
+    fit = ' textLength="52" lengthAdjust="spacingAndGlyphs"' if len(title) * 0.5 * fs > 52 else ""
+    bottom = f'{r["catalog"]} · {n} TRACKS · {r["runtime"].upper()}'
+    p += [f'<circle class="label" r="{R_LABEL}"/>',
+          f'<circle class="label-ring" r="{R_LABEL - 2.2}"/>',
+          f'<path id="lt-{uid}" d="M-23 0A23 23 0 0 1 23 0" fill="none"/>',
+          f'<path id="lb-{uid}" d="M-27.6 0A27.6 27.6 0 0 0 27.6 0" fill="none"/>',
+          f'<text class="lt" font-size="{fs:.1f}"><textPath href="#lt-{uid}" startOffset="50%" '
+          f'text-anchor="middle"{fit}>{html.escape(title)}</textPath></text>',
+          f'<text class="lm"><textPath href="#lb-{uid}" startOffset="50%" text-anchor="middle">'
+          f'{html.escape(bottom)}</textPath></text>',
+          f'<text class="lm" x="-12" y="1.3" text-anchor="middle">{r["date"].year if r["date"] else "—"}</text>',
+          '<text class="lm" x="12" y="1.3" text-anchor="middle">33⅓</text>',
+          '<circle class="spindle" r="4"/><circle class="hole" r="2.2"/>',
+          "</svg>"]
+    return Markup("".join(p))
+
+
+def load_music(site: dict) -> dict:
+    folder = CONTENT / "music"
+    releases = []
+    for path in sorted(folder.glob("*.yaml")) if folder.exists() else []:
+        if path.name.startswith("_"):
+            continue
+        r = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        if r.get("draft"):
+            continue
+        r["slug"] = path.stem
+        r["title"] = str(r.get("title") or path.stem)
+        r["date"] = as_date(r.get("date"))
+        r["tracks"] = r.get("tracks") or []
+        for t in r["tracks"]:
+            t["title"] = str(t.get("title", ""))
+            t["seconds"] = parse_time(t.get("time"))
+            t["time_label"] = fmt_time(t["seconds"]) if t["seconds"] else ""
+            t["artists"] = [str(a) for a in t["artist"]] if isinstance(t.get("artist"), list) \
+                else [str(t["artist"])] if t.get("artist") else []
+            t["artist_label"] = join_artists(t["artists"])
+        r["seconds"] = sum(t["seconds"] for t in r["tracks"])
+        r["runtime"] = fmt_runtime(r["seconds"])
+        url = str(r.get("url") or "")
+        r["url"] = url
+        r["embed"] = (url.split("?")[0].replace("https://music.apple.com/", "https://embed.music.apple.com/")
+                      if url.startswith("https://music.apple.com/") else "")
+        releases.append(r)
+
+    # catalog numbers follow release order; a number written in the file wins
+    prefix = catalog_prefix(site)
+    by_age = sorted(releases, key=lambda r: (r["date"] or dt.date.max, r["slug"]))
+    for i, r in enumerate(by_age):
+        r["catalog"] = str(r.get("catalog") or f"{prefix}-{i + 1:03d}")
+        if r.get("color") not in LABEL_COLORS:
+            r["color"] = LABEL_COLORS[i % len(LABEL_COLORS)]
+    for r in releases:
+        # sleeve title size, as a fraction of the sleeve: the longest word fits, and at most ~3 lines
+        longest = max((len(w) for w in r["title"].split()), default=1)
+        r["title_k"] = round(min(0.165, 0.87 / (0.56 * longest), 2.6 / (0.56 * max(len(r["title"]), 1))), 4)
+        r["svg"] = record_svg(r)
+    releases.sort(key=lambda r: (r["date"] or dt.date.min, r["catalog"]), reverse=True)
+
+    # the same song on two playlists counts once
+    songs = {(t["title"].lower(), t["artist_label"].lower()): t for r in releases for t in r["tracks"]}
+    artists = Counter(a for t in songs.values() for a in t["artists"])
+    total = sum(t["seconds"] for t in songs.values())
+    return {
+        "releases": releases,
+        "stats": {
+            "tracks": len(songs),
+            "hours": total / 3600,
+            "minutes": round(total / 60),
+            "artists": len(artists),
+            "top_artist": artists.most_common(1)[0] if artists else None,
+        },
+    }
+
+
+def catalog_prefix(site: dict) -> str:
+    """'V.V. Venkat' -> 'VV'."""
+    return "".join(re.findall(r"[A-Za-z]", site.get("short_name", "VV").split()[0])).upper() or "VV"
+
+
+# ----------------------------------------------------------------------------- add-playlist: Apple Music -> content/music/
+
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+APPLE_URL = re.compile(r"^https://music\.apple\.com/[a-z]{2}/playlist/(?:([^/?#]+)/)?(pl\.[\w.-]+)")
+
+
+def fetch(url: str) -> str:
+    # curl uses the system certificates; python.org builds of Python often ship without any
+    if shutil.which("curl"):
+        import subprocess
+        out = subprocess.run(["curl", "-sSLf", "--max-time", "60", "-A", UA, url],
+                             capture_output=True, check=True)
+        return out.stdout.decode("utf-8")
+    import urllib.request
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as resp:
+        return resp.read().decode("utf-8")
+
+
+def clean_song_url(u: str) -> str:
+    """Drop the display-language parameter (?l=en-GB) Apple tacks onto song links."""
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    parts = urlsplit(u)
+    q = [(k, v) for k, v in parse_qsl(parts.query) if k != "l"]
+    return urlunsplit(parts._replace(query=urlencode(q)))
+
+
+def scrape_playlist(url: str) -> dict:
+    """Read a shared playlist's public page. Apple renders the whole tracklist into a JSON blob."""
+    page = fetch(url)
+    m = re.search(r'<script type="application/json" id="serialized-server-data">(.*?)</script>', page, re.S)
+    if not m:
+        raise ValueError("no playlist data on that page. Does the link open for someone who isn't signed in?")
+    sections = json.loads(m.group(1))["data"][0]["data"]["sections"]
+    head = next((s["items"][0] for s in sections
+                 if s.get("itemKind") == "containerDetailHeaderLockup" and s.get("items")), {})
+    items = [it for s in sections if s.get("itemKind") == "trackLockup" for it in s.get("items") or []]
+    ld = re.search(r'<script[^>]*type="application/ld\+json">(.*?)</script>', page, re.S)
+    meta = json.loads(ld.group(1)) if ld else {}
+
+    tracks = []
+    for it in items:
+        artists = [link["title"].strip() for link in it.get("subtitleLinks") or [] if link.get("title")]
+        album = next((link["title"].strip() for link in it.get("tertiaryLinks") or [] if link.get("title")), "")
+        ms = it.get("duration") or 0
+        tracks.append({
+            "title": (it.get("title") or "").strip(),
+            "artist": artists[0] if len(artists) == 1 else artists,
+            "album": album,
+            "time": fmt_time(ms // 1000) if ms else "",   # Apple rounds down
+            "url": clean_song_url((it.get("contentDescriptor") or {}).get("url") or ""),
+        })
+    about = (head.get("modalPresentationDescriptor") or {}).get("paragraphText") or ""
+    published = str(meta.get("datePublished") or "")[:10]
+    return {
+        "title": (head.get("title") or meta.get("name") or "").strip(),
+        "note": html.unescape(re.sub(r"<[^>]+>", "", about)).strip(),
+        "date": published or dt.date.today().isoformat(),
+        "expected": head.get("trackCount") or meta.get("numTracks") or len(tracks),
+        "tracks": tracks,
+    }
+
+
+def yq(v) -> str:
+    """One YAML scalar, double-quoted and escaped by PyYAML itself."""
+    if isinstance(v, list):
+        return "[" + ", ".join(yq(x) for x in v) + "]"
+    return yaml.safe_dump(str(v), allow_unicode=True, default_style='"', width=10**9).strip()
+
+
+def write_playlist(path: Path, url: str, d: dict) -> None:
+    secs = sum(parse_time(t["time"]) for t in d["tracks"])
+    rows = [f'  - {{ title: {yq(t["title"])}, artist: {yq(t["artist"])}, album: {yq(t["album"])}, '
+            f'time: {yq(t["time"])}, url: {yq(t["url"])} }}' for t in d["tracks"]]
+    path.write_text("\n".join([
+        f"# Pressed from Apple Music on {dt.date.today()} by `python build.py add-playlist`.",
+        "# Run that again with the same link to refresh the tracks. The five fields under the",
+        "# link are yours: edit them freely, a refresh keeps them.",
+        "",
+        f"title: {yq(d['title'])}",
+        f"url: {yq(url)}",
+        f"date: {d['date']}            # the year printed on the label; newest records list first",
+        f"catalog: {d['catalog']}",
+        f"color: {d['color']}             # sleeve and label: orange | green | white",
+        f"note: {yq(d['note'])}   # liner notes, Markdown allowed",
+        "",
+        f"tracks:   # {len(rows)} tracks · {fmt_runtime(secs)}",
+        *rows,
+        "",
+    ]), encoding="utf-8")
+
+
+def add_playlists(links: list[str]) -> None:
+    if not links:
+        sys.exit("usage: python build.py add-playlist <Apple Music playlist link> [...]")
+    folder = CONTENT / "music"
+    folder.mkdir(exist_ok=True)
+    prefix = catalog_prefix(load_yaml("site.yaml"))
+    for link in links:
+        m = APPLE_URL.match(link.strip())
+        if not m:
+            print(f"skipped {link!r}: expected a link like https://music.apple.com/us/playlist/<name>/pl.u-…")
+            continue
+        url, pid = m.group(0), m.group(2)
+        existing = {}
+        for f in folder.glob("*.yaml"):
+            y = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+            existing[f] = y
+        mine = next((f for f, y in existing.items() if pid in str(y.get("url", ""))), None)
+        try:
+            d = scrape_playlist(url)
+        except Exception as e:  # network, Apple changed the page, private playlist…
+            print(f"couldn't read {url}: {e}")
+            continue
+        if mine:   # refresh: keep what was written by hand
+            old = existing[mine]
+            for k in ("title", "date", "catalog", "color", "note"):
+                if old.get(k) not in (None, ""):
+                    d[k] = old[k]
+            path = mine
+        else:
+            nums = [int(x) for y in existing.values() for x in re.findall(r"-(\d+)$", str(y.get("catalog", "")))]
+            nxt = max(nums, default=0) + 1
+            d["catalog"] = f"{prefix}-{nxt:03d}"
+            d["color"] = LABEL_COLORS[(nxt - 1) % len(LABEL_COLORS)]
+            slug = re.sub(r"[^a-z0-9]+", "-", (m.group(1) or d["title"]).lower()).strip("-") or pid
+            path = folder / f"{slug}.yaml"
+            if path.exists():
+                path = folder / f"{slug}-{re.sub(r'[^a-z0-9]', '', pid.lower())[-6:]}.yaml"
+        write_playlist(path, url, d)
+        got = len(d["tracks"])
+        print(f"{'refreshed' if mine else 'pressed'} {path.relative_to(ROOT)}: {d['catalog']} · "
+              f"{d['title']} · {got} tracks · {fmt_runtime(sum(parse_time(t['time']) for t in d['tracks']))}")
+        if d["expected"] and got < d["expected"]:
+            print(f"  note: Apple's page only listed {got} of {d['expected']} tracks")
+
+
 # ----------------------------------------------------------------------------- build
 
 def build(include_drafts: bool = False) -> None:
@@ -383,6 +667,7 @@ def build(include_drafts: bool = False) -> None:
     research = load_research(site)
     notes = load_notes(include_drafts)
     books = load_books()
+    music = load_music(site)
 
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"),
@@ -420,9 +705,10 @@ def build(include_drafts: bool = False) -> None:
     for n in notes:
         page("note.html", f"notes/{n['slug']}/index.html", nav="notes", note=n, title=n["title"])
     page("books.html", "books/index.html", nav="books", books=books, title="Bookshelf")
+    page("music.html", "music/index.html", nav="music", music=music, title="Music")
     page("404.html", "404.html", nav=None, title="Not found")
     (OUT / ".nojekyll").touch()
-    print(f"built {len(notes)} notes, {books['stats']['count']} books "
+    print(f"built {len(notes)} notes, {books['stats']['count']} books, {len(music['releases'])} records "
           f"→ {OUT.relative_to(ROOT)}/  ({(time.time() - t0) * 1000:.0f} ms)", flush=True)
 
 
@@ -466,7 +752,9 @@ def serve(port: int = 8000) -> None:
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if "serve" in args:
+    if args[:1] == ["add-playlist"]:
+        add_playlists(args[1:])
+    elif "serve" in args:
         serve()
     else:
         build(include_drafts="--drafts" in args)

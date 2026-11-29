@@ -1,0 +1,93 @@
+# Pressed from Apple Music on 2026-11-29 by `python build.py add-playlist`.
+# Run that again with the same link to refresh the tracks. The five fields under the
+# link are yours: edit them freely, a refresh keeps them.
+
+title: "Blues"
+url: "https://music.apple.com/us/playlist/blues/pl.u-pMyllgYc4Y9pV1o"
+date: 2026-11-29            # the year printed on the label; newest records list first
+catalog: VV-001
+color: orange             # sleeve and label: orange | green | white
+note: "Best genre of music"   # liner notes, Markdown allowed
+
+tracks:   # 81 tracks · 5 h 15 min
+  - { title: "Call It Stormy Monday", artist: "T-Bone Walker", album: "T-Bone Blues", time: "3:07", url: "https://music.apple.com/us/album/call-it-stormy-monday/299081284?i=299081322" }
+  - { title: "Smokestack Lightnin'", artist: "Howlin' Wolf", album: "The Definitive Collection", time: "3:06", url: "https://music.apple.com/us/album/smokestack-lightnin/1445361820?i=1445361886" }
+  - { title: "One Scotch, One Bourbon, One Beer", artist: "Amos Milburn", album: "Down the Road Apiece: The Best of Amos Milburn", time: "2:56", url: "https://music.apple.com/us/album/one-scotch-one-bourbon-one-beer/716321173?i=716321623" }
+  - { title: "Something's Got a Hold On Me (Single Version)", artist: "Etta James", album: "Chess Pieces: The Very Best of Chess Records", time: "2:46", url: "https://music.apple.com/us/album/somethings-got-a-hold-on-me-single-version/1452975975?i=1452976591" }
+  - { title: "I'd Rather Go Blind", artist: "Etta James", album: "Tell Mama", time: "2:36", url: "https://music.apple.com/us/album/id-rather-go-blind/1371791759?i=1371792258" }
+  - { title: "Damn Right, I've Got the Blues", artist: "Buddy Guy", album: "Damn Right, I've Got the Blues (Expanded Edition)", time: "4:31", url: "https://music.apple.com/us/album/damn-right-ive-got-the-blues/298384794?i=298384893" }
+  - { title: "Ghetto Woman", artist: "B.B. King", album: "Gold", time: "5:13", url: "https://music.apple.com/us/album/ghetto-woman/1483679664?i=1483679901" }
+  - { title: "(I'm Your) Hoochie Coochie Man", artist: "Muddy Waters", album: "I'm Ready", time: "3:58", url: "https://music.apple.com/us/album/im-your-hoochie-coochie-man/198009052?i=198010232" }
+  - { title: "The Sky Is Crying", artist: "Gary B.B. Coleman", album: "Too Much Weekend", time: "9:10", url: "https://music.apple.com/us/album/the-sky-is-crying/205823546?i=205823631" }
+  - { title: "Killing Me Softly With His Song", artist: "Roberta Flack", album: "Killing Me Softly", time: "4:46", url: "https://music.apple.com/us/album/killing-me-softly-with-his-song/355038498?i=355038523" }
+  - { title: "Strange", artist: "Patsy Cline", album: "Sentimentally Yours", time: "2:15", url: "https://music.apple.com/us/album/strange/1443840333?i=1443840581" }
+  - { title: "Cold, Cold Feeling", artist: "T-Bone Walker", album: "The Complete Imperial Recordings (1950-1954)", time: "3:11", url: "https://music.apple.com/us/album/cold-cold-feeling/1500647379?i=1500648187" }
+  - { title: "Cross Road Blues", artist: "Robert Johnson", album: "King of the Delta Blues Singers", time: "2:29", url: "https://music.apple.com/us/album/cross-road-blues/157432232?i=157432239" }
+  - { title: "I'm the Wolf", artist: "Howlin' Wolf", album: "More Real Folk Blues", time: "2:54", url: "https://music.apple.com/us/album/im-the-wolf/1444213729?i=1444214484" }
+  - { title: "I Don't Wanna Play House", artist: "Tammy Wynette", album: "Take Me To Your World/I Don't Want To Play House", time: "2:36", url: "https://music.apple.com/us/album/i-dont-wanna-play-house/1238967364?i=1238968247" }
+  - { title: "Chains and Things (Single)", artist: "B.B. King", album: "Indianola Mississippi Seeds", time: "4:53", url: "https://music.apple.com/us/album/chains-and-things-single/1444117960?i=1444118813" }
+  - { title: "Cognac (feat. Jeff Beck & Keith Richards)", artist: "Buddy Guy", album: "The Blues Is Alive and Well", time: "5:22", url: "https://music.apple.com/us/album/cognac-feat-jeff-beck-keith-richards/1385292932?i=1385293265" }
+  - { title: "T-Bone Blues", artist: "T-Bone Walker", album: "T-Bone Blues", time: "3:48", url: "https://music.apple.com/us/album/t-bone-blues/299081284?i=299081317" }
+  - { title: "Standing on Melting Ice", artist: "Twelve Bar Blues Band", album: "The Blues Has Got Me", time: "10:26", url: "https://music.apple.com/us/album/standing-on-melting-ice/663950785?i=663950900" }
+  - { title: "Mannish Boy", artist: "Muddy Waters", album: "Hard Again", time: "5:24", url: "https://music.apple.com/us/album/mannish-boy/198155305?i=198155375" }
+  - { title: "You Upset Me Baby (Remastered)", artist: "B.B. 'Blues Boy' King", album: "You Upset Me Baby (Remastered) - Single", time: "3:02", url: "https://music.apple.com/us/album/you-upset-me-baby-remastered/446472470?i=446472478" }
+  - { title: "Baby, What You Want Me To Do", artist: "Jimmy Reed", album: "Found Love", time: "2:27", url: "https://music.apple.com/us/album/baby-what-you-want-me-to-do/1444060788?i=1444060794" }
+  - { title: "Bright Lights, Big City", artist: "Jimmy Reed", album: "The Very Best of Jimmy Reed", time: "2:36", url: "https://music.apple.com/us/album/bright-lights-big-city/59904748?i=59903971" }
+  - { title: "Found Love", artist: "Jimmy Reed", album: "Found Love", time: "2:19", url: "https://music.apple.com/us/album/found-love/1444060788?i=1444060801" }
+  - { title: "Fresh Out", artist: "Christone \"Kingfish\" Ingram", album: "Kingfish", time: "3:48", url: "https://music.apple.com/us/album/fresh-out/1881164636?i=1881164638" }
+  - { title: "Three O'clock Blues", artist: "B.B. King", album: "Singin' the Blues", time: "3:03", url: "https://music.apple.com/us/album/three-oclock-blues/1434887902?i=1434888150" }
+  - { title: "I Asked for Water", artist: "Howlin' Wolf", album: "Moanin' in the Moonlight", time: "2:52", url: "https://music.apple.com/us/album/i-asked-for-water/1425203542?i=1425204131" }
+  - { title: "Blues All Day Long (Blues Leave Me Alone)", artist: "Jimmy Rogers", album: "His Best", time: "3:03", url: "https://music.apple.com/us/album/blues-all-day-long-blues-leave-me-alone/1484897660?i=1484897948" }
+  - { title: "Champagne & Reefer", artist: "Muddy Waters", album: "King Bee", time: "4:36", url: "https://music.apple.com/us/album/champagne-reefer/193950462?i=193951401" }
+  - { title: "If You Love Me", artist: "Christone \"Kingfish\" Ingram", album: "Kingfish", time: "4:03", url: "https://music.apple.com/us/album/if-you-love-me/1881164636?i=1881164641" }
+  - { title: "Tennessee Whiskey", artist: "Chris Stapleton", album: "Traveller", time: "4:53", url: "https://music.apple.com/us/album/tennessee-whiskey/1440827477?i=1440827492" }
+  - { title: "Lucille", artist: "B.B. King", album: "Lucille", time: "10:16", url: "https://music.apple.com/us/album/lucille/1440766615?i=1440766822" }
+  - { title: "Going Down", artist: "Freddie King", album: "Getting Ready...", time: "3:24", url: "https://music.apple.com/us/album/going-down/723415356?i=723415747" }
+  - { title: "Five Long Years", artist: "Freddie King", album: "Getting Ready...", time: "4:24", url: "https://music.apple.com/us/album/five-long-years/723415356?i=723415710" }
+  - { title: "I Got the Blues", artist: "The Rolling Stones", album: "Sticky Fingers (2015 Remaster)", time: "3:55", url: "https://music.apple.com/us/album/i-got-the-blues/1440812661?i=1440812809" }
+  - { title: "Give Me Strength", artist: "Eric Clapton", album: "461 Ocean Boulevard (Deluxe Edition)", time: "2:51", url: "https://music.apple.com/us/album/give-me-strength/1452857931?i=1452858000" }
+  - { title: "I Can't Hold Out", artist: "Eric Clapton", album: "461 Ocean Boulevard (Deluxe Edition)", time: "4:12", url: "https://music.apple.com/us/album/i-cant-hold-out/1452857931?i=1452858014" }
+  - { title: "Been Here Before", artist: "Christone \"Kingfish\" Ingram", album: "Kingfish", time: "5:54", url: "https://music.apple.com/us/album/been-here-before/1881164636?i=1881164640" }
+  - { title: "Outside Of This Town", artist: "Christone \"Kingfish\" Ingram", album: "Kingfish", time: "4:08", url: "https://music.apple.com/us/album/outside-of-this-town/1881164636?i=1881164637" }
+  - { title: "You Don't Have To Go (Live)", artist: "Muddy Waters", album: "Live at the Checkerboard Lounge (Chicago, 1981)", time: "5:39", url: "https://music.apple.com/us/album/you-dont-have-to-go-live/1440917716?i=1440917724" }
+  - { title: "You’re Gonna Miss Me When I’m Gone (Live)", artist: "Muddy Waters", album: "Live at the Checkerboard Lounge (Chicago, 1981)", time: "5:29", url: "https://music.apple.com/us/album/youre-gonna-miss-me-when-im-gone-live/1440917716?i=1440917718" }
+  - { title: "Worried Life Blues", artist: "Big Maceo Merriweather", album: "When the Sun Goes Down, Vol. 4: That's All Right - The Secret History of Rock 'n' Roll", time: "2:53", url: "https://music.apple.com/us/album/worried-life-blues/253623760?i=253624275" }
+  - { title: "Rocky Mountain Way", artist: "Joe Walsh", album: "20th Century Masters - The Millennium Collection: The Best of Joe Walsh", time: "5:15", url: "https://music.apple.com/us/album/rocky-mountain-way/1423344725?i=1423345076" }
+  - { title: "I Put a Spell On You", artist: "Nina Simone", album: "I Put a Spell On You", time: "2:37", url: "https://music.apple.com/us/album/i-put-a-spell-on-you/1445667726?i=1445667962" }
+  - { title: "Feeling Good", artist: "Nina Simone", album: "I Put a Spell On You", time: "2:57", url: "https://music.apple.com/us/album/feeling-good/1445667726?i=1445668114" }
+  - { title: "Feels Like Rain", artist: "Buddy Guy", album: "Feels Like Rain", time: "4:35", url: "https://music.apple.com/us/album/feels-like-rain/265624381?i=265624504" }
+  - { title: "I'll Play the Blues for You", artist: "Albert King", album: "The Best of Albert King (Remastered)", time: "7:16", url: "https://music.apple.com/us/album/ill-play-the-blues-for-you/1444018471?i=1444018766" }
+  - { title: "I've Got a Woman", artist: "Ray Charles", album: "Pure Genius: The Complete Atlantic Recordings (1952-1959) [Remastered]", time: "2:52", url: "https://music.apple.com/us/album/ive-got-a-woman/80017406?i=80016519" }
+  - { title: "This Time I'm Gone for Good", artist: "Freddy Cole", album: "Singing the Blues", time: "4:58", url: "https://music.apple.com/us/album/this-time-im-gone-for-good/1438185422?i=1438185833" }
+  - { title: "I Got the Blues", artist: "Sam Myers", album: "Coming from the Old School", time: "4:47", url: "https://music.apple.com/us/album/i-got-the-blues/74362882?i=74362805" }
+  - { title: "If I Had Money", artist: "Blues Delight", album: "Open All Night", time: "6:46", url: "https://music.apple.com/us/album/if-i-had-money/316828886?i=316829026" }
+  - { title: "Another Night to Cry", artist: "Lonnie Johnson", album: "Muddy Waters - Otis Spann Blues Festival", time: "3:23", url: "https://music.apple.com/us/album/another-night-to-cry/507261816?i=507261910" }
+  - { title: "Money Is the Name of the Game", artist: "Buster Benton", album: "Blues & Trouble (1983-1985) [Blues Reference]", time: "6:04", url: "https://music.apple.com/us/album/money-is-the-name-of-the-game/283285525?i=283285556" }
+  - { title: "Ain't No Sunshine", artist: "Bill Withers", album: "Just As I Am", time: "2:06", url: "https://music.apple.com/us/album/aint-no-sunshine/293521570?i=293521573" }
+  - { title: "Hound Dog", artist: "Big Mama Thornton", album: "Hound Dog: The Peacock Recordings", time: "2:51", url: "https://music.apple.com/us/album/hound-dog/1444120044?i=1444120215" }
+  - { title: "I Believe to My Soul", artist: "Ray Charles", album: "The Genius Sings the Blues", time: "3:01", url: "https://music.apple.com/us/album/i-believe-to-my-soul/46586485?i=46586508" }
+  - { title: "Some Day Baby (LP Version)", artist: "Ray Charles", album: "The Genius Sings the Blues", time: "3:00", url: "https://music.apple.com/us/album/some-day-baby-lp-version/46586485?i=46586517" }
+  - { title: "I Feel So Good", artist: "Muddy Waters", album: "Muddy Waters Sings \"Big Bill\"", time: "2:54", url: "https://music.apple.com/us/album/i-feel-so-good/1442256057?i=1442256972" }
+  - { title: "My Home Is in the Delta", artist: "Muddy Waters", album: "Folk Singer", time: "4:01", url: "https://music.apple.com/us/album/my-home-is-in-the-delta/1423326717?i=1423326723" }
+  - { title: "Forty Days and Forty Nights", artist: "Muddy Waters", album: "The Chess Box", time: "2:52", url: "https://music.apple.com/us/album/forty-days-and-forty-nights/1484105672?i=1484105952" }
+  - { title: "The Hunter", artist: "Albert King", album: "King Of The Blues Guitar (Reissue)", time: "2:45", url: "https://music.apple.com/us/album/the-hunter/1576787355?i=1576788345" }
+  - { title: "My Love Is Here to Stay", artist: "Sam Myers & Anson Funderburgh", album: "My Love Is Here to Stay", time: "3:32", url: "https://music.apple.com/us/album/my-love-is-here-to-stay/204040559?i=204040649" }
+  - { title: "Spoonful'", artist: "Muddy Waters", album: "Voodoo Blues", time: "2:44", url: "https://music.apple.com/us/album/spoonful/1644436568?i=1644437015" }
+  - { title: "Dust My Broom", artist: "Elmore James", album: "Shake Your Money Maker: The Best of the Fire Sessions (1960-1961)", time: "2:55", url: "https://music.apple.com/us/album/dust-my-broom/250106034?i=250106441" }
+  - { title: "The Sky Is Crying", artist: "Elmore James", album: "Shake Your Money Maker: The Best of the Fire Sessions (1960-1961)", time: "2:46", url: "https://music.apple.com/us/album/the-sky-is-crying/250106034?i=250106077" }
+  - { title: "You Shook Me", artist: "Muddy Waters", album: "Simply The Best", time: "2:44", url: "https://music.apple.com/us/album/you-shook-me/1443999265?i=1443999271" }
+  - { title: "In the Middle of the Night", artist: "Amos Milburn", album: "Down the Road Apiece: The Best of Amos Milburn", time: "2:41", url: "https://music.apple.com/us/album/in-the-middle-of-the-night/716321173?i=716321385" }
+  - { title: "Who's Been Talking? (Single Version)", artist: "Howlin' Wolf", album: "The Definitive Collection", time: "2:21", url: "https://music.apple.com/us/album/whos-been-talking-single-version/1445361820?i=1445361890" }
+  - { title: "How Blue Can You Get? (Single Version)", artist: "B.B. King", album: "Martin Scorsese Presents the Blues: B.B. King", time: "2:41", url: "https://music.apple.com/us/album/how-blue-can-you-get-single-version/1483816347?i=1483816468" }
+  - { title: "I Just Want To Make Love to You", artist: "Muddy Waters", album: "The Chess Box", time: "2:52", url: "https://music.apple.com/us/album/i-just-want-to-make-love-to-you/1484105672?i=1484105938" }
+  - { title: "Paying the Cost to Be the Boss", artist: "B.B. King", album: "Blues on Top of Blues", time: "2:35", url: "https://music.apple.com/us/album/paying-the-cost-to-be-the-boss/1471447822?i=1471448134" }
+  - { title: "Rollin' Stone", artist: "Muddy Waters", album: "Big Band, Jazz & Blues", time: "3:05", url: "https://music.apple.com/us/album/rollin-stone/1699621889?i=1699622249" }
+  - { title: "Stone Crazy", artist: "Buddy Guy", album: "I Was Walking Through The Woods (Expanded Edition)", time: "7:11", url: "https://music.apple.com/us/album/stone-crazy/1573502350?i=1573502363" }
+  - { title: "First Time I Met The Blues (Single Version)", artist: "Buddy Guy", album: "I Was Walking Through The Woods (Expanded Edition)", time: "2:18", url: "https://music.apple.com/us/album/first-time-i-met-the-blues-single-version/1573502350?i=1573502370" }
+  - { title: "I Ain't Superstitious", artist: "Howlin' Wolf", album: "Change My Way", time: "2:50", url: "https://music.apple.com/us/album/i-aint-superstitious/1444021270?i=1444021956" }
+  - { title: "I Can't Quit You Baby", artist: "Otis Rush", album: "The Essential Otis Rush", time: "3:07", url: "https://music.apple.com/us/album/i-cant-quit-you-baby/193677889?i=193677917" }
+  - { title: "Got My Mojo Working", artist: "Muddy Waters", album: "The Chess Box", time: "2:52", url: "https://music.apple.com/us/album/got-my-mojo-working/1484105672?i=1484106026" }
+  - { title: "I’m In the Mood (feat. Bonnie Raitt)", artist: "John Lee Hooker", album: "The Healer", time: "4:31", url: "https://music.apple.com/us/album/im-in-the-mood-feat-bonnie-raitt/1720264601?i=1720264820" }
+  - { title: "Pride and Joy", artist: "Stevie Ray Vaughan & Double Trouble", album: "Texas Flood (Legacy Edition)", time: "3:39", url: "https://music.apple.com/us/album/pride-and-joy/592756949?i=592756953" }
+  - { title: "Don't Answer the Door", artist: "B.B. King", album: "Martin Scorsese Presents the Blues: B.B. King", time: "5:09", url: "https://music.apple.com/us/album/dont-answer-the-door/1483816347?i=1483816479" }
+  - { title: "Big Mama's Coming Home", artist: "Big Mama Thornton & The Hi-Tones", album: "Livin' the Blues - 20 Blues Masters", time: "2:26", url: "https://music.apple.com/us/album/big-mamas-coming-home/703516338?i=703516717" }

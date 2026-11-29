@@ -1,0 +1,120 @@
+# Pressed from Apple Music on 2026-11-29 by `python build.py add-playlist`.
+# Run that again with the same link to refresh the tracks. The five fields under the
+# link are yours: edit them freely, a refresh keeps them.
+
+title: "Country"
+url: "https://music.apple.com/us/playlist/country/pl.u-06oxxdNCWXvMrRp"
+date: 2026-11-29            # the year printed on the label; newest records list first
+catalog: VV-002
+color: green             # sleeve and label: orange | green | white
+note: ""   # liner notes, Markdown allowed
+
+tracks:   # 108 tracks · 6 h 15 min
+  - { title: "Thinkin’ Bout Me", artist: "Morgan Wallen", album: "One Thing At A Time", time: "2:57", url: "https://music.apple.com/us/album/thinkin-bout-me/1818423949?i=1818425528" }
+  - { title: "Whiskey Glasses", artist: "Morgan Wallen", album: "If I Know Me", time: "3:54", url: "https://music.apple.com/us/album/whiskey-glasses/1752597785?i=1752598138" }
+  - { title: "Chasin' You", artist: "Morgan Wallen", album: "If I Know Me", time: "3:25", url: "https://music.apple.com/us/album/chasin-you/1752597785?i=1752598329" }
+  - { title: "Last Night", artist: "Morgan Wallen", album: "One Thing At A Time", time: "2:43", url: "https://music.apple.com/us/album/last-night/1818423949?i=1818424212" }
+  - { title: "One Thing At A Time", artist: "Morgan Wallen", album: "One Thing At A Time", time: "3:26", url: "https://music.apple.com/us/album/one-thing-at-a-time/1818423949?i=1818424391" }
+  - { title: "You Proof", artist: "Morgan Wallen", album: "One Thing At A Time", time: "2:37", url: "https://music.apple.com/us/album/you-proof/1818423949?i=1818425037" }
+  - { title: "Last Drive Down Main", artist: "Morgan Wallen", album: "One Thing At A Time", time: "3:13", url: "https://music.apple.com/us/album/last-drive-down-main/1818423949?i=1818425859" }
+  - { title: "Wrong Ones (feat. Tim McGraw)", artist: "Post Malone", album: "F-1 Trillion", time: "3:15", url: "https://music.apple.com/us/album/wrong-ones-feat-tim-mcgraw/1752531522?i=1752531525" }
+  - { title: "I Had Some Help (feat. Morgan Wallen)", artist: "Post Malone", album: "F-1 Trillion", time: "2:58", url: "https://music.apple.com/us/album/i-had-some-help-feat-morgan-wallen/1752531522?i=1752531904" }
+  - { title: "Pour Me A Drink (feat. Blake Shelton)", artist: "Post Malone", album: "F-1 Trillion", time: "3:15", url: "https://music.apple.com/us/album/pour-me-a-drink-feat-blake-shelton/1752531522?i=1752531909" }
+  - { title: "Guy For That (feat. Luke Combs)", artist: "Post Malone", album: "F-1 Trillion", time: "2:44", url: "https://music.apple.com/us/album/guy-for-that-feat-luke-combs/1752531522?i=1752531955" }
+  - { title: "Losers (feat. Jelly Roll)", artist: "Post Malone", album: "F-1 Trillion", time: "3:29", url: "https://music.apple.com/us/album/losers-feat-jelly-roll/1752531522?i=1752531960" }
+  - { title: "Missin’ You Like This (feat. Luke Combs)", artist: "Post Malone", album: "F-1 Trillion", time: "3:42", url: "https://music.apple.com/us/album/missin-you-like-this-feat-luke-combs/1752531522?i=1752532193" }
+  - { title: "Tennessee Whiskey", artist: "Chris Stapleton", album: "Traveller", time: "4:53", url: "https://music.apple.com/us/album/tennessee-whiskey/1440827477?i=1440827492" }
+  - { title: "When It Rains It Pours", artist: "Luke Combs", album: "This One’s for You Too (Deluxe Edition)", time: "4:02", url: "https://music.apple.com/us/album/when-it-rains-it-pours/1376705241?i=1376705650" }
+  - { title: "Copenhagen In A Cadillac (feat. Jelly Roll)", artist: "Riley Green", album: "Ain't My Last Rodeo", time: "2:32", url: "https://music.apple.com/us/album/copenhagen-in-a-cadillac-feat-jelly-roll/1703732332?i=1703732342" }
+  - { title: "Hurricane", artist: "Luke Combs", album: "This One’s for You Too (Deluxe Edition)", time: "3:43", url: "https://music.apple.com/us/album/hurricane/1376705241?i=1376705645" }
+  - { title: "I'm The Problem", artist: "Morgan Wallen", album: "I’m The Problem", time: "2:57", url: "https://music.apple.com/us/album/im-the-problem/1802103958?i=1802103970" }
+  - { title: "I Got Better", artist: "Morgan Wallen", album: "I’m The Problem", time: "3:24", url: "https://music.apple.com/us/album/i-got-better/1802103958?i=1802103972" }
+  - { title: "Superman", artist: "Morgan Wallen", album: "I’m The Problem", time: "3:08", url: "https://music.apple.com/us/album/superman/1802103958?i=1802103973" }
+  - { title: "What I Want", artist: ["Morgan Wallen", "Tate McRae"], album: "I’m The Problem", time: "3:04", url: "https://music.apple.com/us/album/what-i-want/1802103958?i=1802103975" }
+  - { title: "Just In Case", artist: "Morgan Wallen", album: "I’m The Problem", time: "2:46", url: "https://music.apple.com/us/album/just-in-case/1802103958?i=1802103977" }
+  - { title: "Falling Apart", artist: "Morgan Wallen", album: "I’m The Problem", time: "3:18", url: "https://music.apple.com/us/album/falling-apart/1802103958?i=1802104192" }
+  - { title: "20 Cigarettes", artist: "Morgan Wallen", album: "I’m The Problem", time: "2:40", url: "https://music.apple.com/us/album/20-cigarettes/1802103958?i=1802104202" }
+  - { title: "Down South Jukin'", artist: "Lynyrd Skynyrd", album: "Skynyrd's First: The Complete Muscle Shoals Album", time: "2:14", url: "https://music.apple.com/us/album/down-south-jukin/1440784447?i=1440785428" }
+  - { title: "Georgia Time", artist: "Riley Green", album: "Georgia Time - Single", time: "3:41", url: "https://music.apple.com/us/album/georgia-time/1391487044?i=1391487050" }
+  - { title: "Memories Are Made Of", artist: "Luke Combs", album: "This One’s for You Too (Deluxe Edition)", time: "3:36", url: "https://music.apple.com/us/album/memories-are-made-of/1376705241?i=1376705639" }
+  - { title: "I Love This Bar", artist: "Toby Keith", album: "35 Biggest Hits", time: "5:33", url: "https://music.apple.com/us/album/i-love-this-bar/1452801021?i=1452802592" }
+  - { title: "Workin' On Me", artist: "Riley Green", album: "Ain't My Last Rodeo", time: "3:36", url: "https://music.apple.com/us/album/workin-on-me/1703732332?i=1703732348" }
+  - { title: "Forever and Ever, Amen", artist: "Randy Travis", album: "Always & Forever", time: "3:32", url: "https://music.apple.com/us/album/forever-and-ever-amen/308611071?i=308611199" }
+  - { title: "Too Gone Too Long", artist: "Randy Travis", album: "Always & Forever", time: "2:26", url: "https://music.apple.com/us/album/too-gone-too-long/308611071?i=308611122" }
+  - { title: "Devil Always Made Me Think Twice", artist: "Chris Stapleton", album: "Starting Over", time: "3:51", url: "https://music.apple.com/us/album/devil-always-made-me-think-twice/1528423147?i=1528423150" }
+  - { title: "Beer Can", artist: "Luke Combs", album: "This One’s for You Too (Deluxe Edition)", time: "3:30", url: "https://music.apple.com/us/album/beer-can/1376705241?i=1376705644" }
+  - { title: "Don't Tempt Me", artist: "Luke Combs", album: "This One’s for You Too (Deluxe Edition)", time: "3:31", url: "https://music.apple.com/us/album/dont-tempt-me/1376705241?i=1376705648" }
+  - { title: "Beautiful Crazy", artist: "Luke Combs", album: "This One’s for You Too (Deluxe Edition)", time: "3:13", url: "https://music.apple.com/us/album/beautiful-crazy/1376705241?i=1376707066" }
+  - { title: "Traveller", artist: "Chris Stapleton", album: "Traveller", time: "3:42", url: "https://music.apple.com/us/album/traveller/1440827477?i=1440827487" }
+  - { title: "Parachute", artist: "Chris Stapleton", album: "Traveller", time: "4:13", url: "https://music.apple.com/us/album/parachute/1440827477?i=1440827500" }
+  - { title: "Nobody to Blame", artist: "Chris Stapleton", album: "Traveller", time: "4:04", url: "https://music.apple.com/us/album/nobody-to-blame/1440827477?i=1440827625" }
+  - { title: "Might As Well Get Stoned", artist: "Chris Stapleton", album: "Traveller", time: "4:37", url: "https://music.apple.com/us/album/might-as-well-get-stoned/1440827477?i=1440827643" }
+  - { title: "Was It 26", artist: "Chris Stapleton", album: "Traveller", time: "4:49", url: "https://music.apple.com/us/album/was-it-26/1440827477?i=1440827646" }
+  - { title: "Shotgun Willie", artist: "Willie Nelson", album: "Shotgun Willie", time: "2:41", url: "https://music.apple.com/us/album/shotgun-willie/885161083?i=885161084" }
+  - { title: "Whiskey River", artist: "Willie Nelson", album: "Shotgun Willie", time: "4:05", url: "https://music.apple.com/us/album/whiskey-river/885161083?i=885161085" }
+  - { title: "Local Memory", artist: "Willie Nelson", album: "Shotgun Willie", time: "2:20", url: "https://music.apple.com/us/album/local-memory/885161083?i=885161089" }
+  - { title: "Stay All Night (Stay a Little Longer)", artist: "Willie Nelson", album: "Shotgun Willie", time: "2:34", url: "https://music.apple.com/us/album/stay-all-night-stay-a-little-longer/885161083?i=885161091" }
+  - { title: "Pickup Man (feat. Post Malone)", artist: ["HIXTAPE", "Joe Diffie"], album: "HIXTAPE, Vol. 3: DIFFTAPE (Small Batch) - Single", time: "3:36", url: "https://music.apple.com/us/album/pickup-man-feat-post-malone/1715702222?i=1715702226" }
+  - { title: "Deeper Than the Holler", artist: "Randy Travis", album: "Old 8X10", time: "3:39", url: "https://music.apple.com/us/album/deeper-than-the-holler/308387566?i=308387575" }
+  - { title: "She's Everything", artist: "Brad Paisley", album: "Time Well Wasted", time: "4:26", url: "https://music.apple.com/us/album/shes-everything/283634963?i=283634997" }
+  - { title: "Bad As I Used To Be (From F1® The Movie)", artist: "Chris Stapleton", album: "Bad As I Used To Be (From F1® The Movie) - Single", time: "5:00", url: "https://music.apple.com/us/album/bad-as-i-used-to-be-from-f1-the-movie/1815574346?i=1815574614" }
+  - { title: "Think I'm In Love With You", artist: "Chris Stapleton", album: "Higher", time: "3:42", url: "https://music.apple.com/us/album/think-im-in-love-with-you/1697401120?i=1697401278" }
+  - { title: "You Should Probably Leave", artist: "Chris Stapleton", album: "Starting Over", time: "3:33", url: "https://music.apple.com/us/album/you-should-probably-leave/1528423147?i=1528423169" }
+  - { title: "Jolene", artist: "Dolly Parton", album: "Jolene (Bonus Track Version)", time: "2:41", url: "https://music.apple.com/us/album/jolene/216344884?i=216345135" }
+  - { title: "Islands In the Stream", artist: ["Dolly Parton", "Kenny Rogers"], album: "Ultimate Dolly Parton", time: "4:09", url: "https://music.apple.com/us/album/islands-in-the-stream/282883573?i=282883594" }
+  - { title: "Every Little Honky Tonk Bar", artist: "George Strait", album: "Honky Tonk Time Machine", time: "3:14", url: "https://music.apple.com/us/album/every-little-honky-tonk-bar/1451553589?i=1451553590" }
+  - { title: "Give It Away", artist: "George Strait", album: "It Just Comes Natural", time: "3:29", url: "https://music.apple.com/us/album/give-it-away/1440715552?i=1440715553" }
+  - { title: "Give It All We Got Tonight", artist: "George Strait", album: "Love Is Everything", time: "4:11", url: "https://music.apple.com/us/album/give-it-all-we-got-tonight/1440823067?i=1440823379" }
+  - { title: "Amarillo by Morning", artist: "George Strait", album: "Strait From the Heart", time: "2:53", url: "https://music.apple.com/us/album/amarillo-by-morning/1440848728?i=1440849334" }
+  - { title: "Silver Stallion", artist: "Highwaymen", album: "Highwayman 2", time: "3:14", url: "https://music.apple.com/us/album/silver-stallion/157283504?i=157283559" }
+  - { title: "Born and Raised in Black and White", artist: "Highwaymen", album: "Highwayman 2", time: "4:04", url: "https://music.apple.com/us/album/born-and-raised-in-black-and-white/157283504?i=157283641" }
+  - { title: "American Remains", artist: "Highwaymen", album: "Highwayman 2", time: "4:08", url: "https://music.apple.com/us/album/american-remains/157283504?i=157283948" }
+  - { title: "Folsom Prison Blues (Live)", artist: "Johnny Cash", album: "At Folsom Prison (Live)", time: "2:42", url: "https://music.apple.com/us/album/folsom-prison-blues-live/825516828?i=825516880" }
+  - { title: "Cocaine Blues (Live)", artist: "Johnny Cash", album: "At Folsom Prison (Live)", time: "3:03", url: "https://music.apple.com/us/album/cocaine-blues-live/825516828?i=825517885" }
+  - { title: "Give My Love to Rose (Live)", artist: "Johnny Cash", album: "At Folsom Prison (Live)", time: "2:42", url: "https://music.apple.com/us/album/give-my-love-to-rose-live/825516828?i=825517902" }
+  - { title: "Green, Green Grass of Home (Live)", artist: "Johnny Cash", album: "At Folsom Prison (Live)", time: "3:02", url: "https://music.apple.com/us/album/green-green-grass-of-home-live/825516828?i=825517904" }
+  - { title: "Greystone Chapel (Live)", artist: "Johnny Cash", album: "At Folsom Prison (Live)", time: "5:45", url: "https://music.apple.com/us/album/greystone-chapel-live/825516828?i=825517906" }
+  - { title: "The Gambler", artist: "Kenny Rogers", album: "The Gambler", time: "3:30", url: "https://music.apple.com/us/album/the-gambler/1440840359?i=1440840853" }
+  - { title: "The Hoodooin' of Miss Fannie Deberry", artist: "Kenny Rogers", album: "The Gambler", time: "4:44", url: "https://music.apple.com/us/album/the-hoodooin-of-miss-fannie-deberry/1440840359?i=1440841147" }
+  - { title: "Tennessee Bottle", artist: "Kenny Rogers", album: "The Gambler", time: "4:00", url: "https://music.apple.com/us/album/tennessee-bottle/1440840359?i=1440841188" }
+  - { title: "A Little More Like Me (The Crucifixion)", artist: "Kenny Rogers", album: "The Gambler", time: "2:48", url: "https://music.apple.com/us/album/a-little-more-like-me-the-crucifixion/1440840359?i=1440841199" }
+  - { title: "Lucille", artist: "Kenny Rogers", album: "Kenny Rogers", time: "3:40", url: "https://music.apple.com/us/album/lucille/1373919962?i=1373920729" }
+  - { title: "Remember Him That Way", artist: "Luke Combs", album: "Fathers & Sons", time: "3:56", url: "https://music.apple.com/us/album/remember-him-that-way/1750297439?i=1750297454" }
+  - { title: "The Man He Sees in Me", artist: "Luke Combs", album: "Fathers & Sons", time: "2:45", url: "https://music.apple.com/us/album/the-man-he-sees-in-me/1750297439?i=1750297456" }
+  - { title: "Where the Wild Things Are", artist: "Luke Combs", album: "Gettin' Old", time: "3:59", url: "https://music.apple.com/us/album/where-the-wild-things-are/1666738524?i=1666738581" }
+  - { title: "The Kind of Love We Make", artist: "Luke Combs", album: "Growin' Up", time: "3:44", url: "https://music.apple.com/us/album/the-kind-of-love-we-make/1619408866?i=1619408877" }
+  - { title: "Wasted On You", artist: "Morgan Wallen", album: "Dangerous: The Double Album (Bonus)", time: "2:58", url: "https://music.apple.com/us/album/wasted-on-you/1818469178?i=1818469182" }
+  - { title: "7 Summers", artist: "Morgan Wallen", album: "Dangerous: The Double Album (Bonus)", time: "3:30", url: "https://music.apple.com/us/album/7-summers/1818469178?i=1818469447" }
+  - { title: "Genesis", artist: "Morgan Wallen", album: "I’m The Problem", time: "3:15", url: "https://music.apple.com/us/album/genesis/1802103958?i=1802104212" }
+  - { title: "Kiss Her In Front Of You", artist: "Morgan Wallen", album: "I’m The Problem", time: "2:58", url: "https://music.apple.com/us/album/kiss-her-in-front-of-you/1802103958?i=1802104218" }
+  - { title: "Love Somebody", artist: "Morgan Wallen", album: "I’m The Problem", time: "3:24", url: "https://music.apple.com/us/album/love-somebody/1802103906?i=1802104348" }
+  - { title: "I Ain't Comin' Back", artist: ["Morgan Wallen", "Post Malone"], album: "I’m The Problem", time: "2:55", url: "https://music.apple.com/us/album/i-aint-comin-back/1802103958?i=1802104420" }
+  - { title: "Up Down (feat. Florida Georgia Line)", artist: "Morgan Wallen", album: "If I Know Me", time: "3:17", url: "https://music.apple.com/us/album/up-down-feat-florida-georgia-line/1752597785?i=1752597790" }
+  - { title: "Thought You Should Know", artist: "Morgan Wallen", album: "One Thing At A Time", time: "3:35", url: "https://music.apple.com/us/album/thought-you-should-know/1818408501?i=1818410321" }
+  - { title: "Spin You Around (1/24)", artist: "Morgan Wallen", album: "Spin You Around (1/24) - Single", time: "3:29", url: "https://music.apple.com/us/album/spin-you-around-1-24/1727612050?i=1727612051" }
+  - { title: "Strange", artist: "Patsy Cline", album: "Sentimentally Yours", time: "2:15", url: "https://music.apple.com/us/album/strange/1443840333?i=1443840581" }
+  - { title: "Finer Things (feat. Hank Williams, Jr.)", artist: "Post Malone", album: "F-1 Trillion (Long Bed)", time: "3:05", url: "https://music.apple.com/us/album/finer-things-feat-hank-williams-jr/1762471747?i=1762472250" }
+  - { title: "I Had Some Help (feat. Morgan Wallen)", artist: "Post Malone", album: "I Had Some Help (feat. Morgan Wallen) - Single", time: "2:58", url: "https://music.apple.com/us/album/i-had-some-help-feat-morgan-wallen/1744439045?i=1744439049" }
+  - { title: "Good Intentions", artist: "Randy Travis", album: "Always & Forever", time: "3:39", url: "https://music.apple.com/us/album/good-intentions/308611071?i=308611145" }
+  - { title: "What'll You Do About Me", artist: "Randy Travis", album: "Always & Forever", time: "2:40", url: "https://music.apple.com/us/album/whatll-you-do-about-me/308611071?i=308611182" }
+  - { title: "Honky Tonk Moon", artist: "Randy Travis", album: "Old 8X10", time: "2:49", url: "https://music.apple.com/us/album/honky-tonk-moon/308387566?i=308387572" }
+  - { title: "It's Out of My Hands", artist: "Randy Travis", album: "Old 8X10", time: "4:12", url: "https://music.apple.com/us/album/its-out-of-my-hands/308387566?i=308387583" }
+  - { title: "Damn Country Music", artist: "Riley Green", album: "Ain't My Last Rodeo", time: "3:35", url: "https://music.apple.com/us/album/damn-country-music/1703732332?i=1703732333" }
+  - { title: "Mississippi Or Me", artist: "Riley Green", album: "Ain't My Last Rodeo", time: "3:31", url: "https://music.apple.com/us/album/mississippi-or-me/1703732332?i=1703732338" }
+  - { title: "Ain’t Like I Can Hide It", artist: "Riley Green", album: "Ain't My Last Rodeo", time: "3:00", url: "https://music.apple.com/us/album/aint-like-i-can-hide-it/1703732332?i=1703732341" }
+  - { title: "Damn Good Day To Leave", artist: "Riley Green", album: "Ain't My Last Rodeo", time: "3:31", url: "https://music.apple.com/us/album/damn-good-day-to-leave/1703732332?i=1703732344" }
+  - { title: "Raised Up Right", artist: "Riley Green", album: "Ain't My Last Rodeo", time: "3:14", url: "https://music.apple.com/us/album/raised-up-right/1703732332?i=1703732350" }
+  - { title: "Change My Mind", artist: "Riley Green", album: "Don't Mind If I Do (Deluxe)", time: "3:19", url: "https://music.apple.com/us/album/change-my-mind/1832730457?i=1832730459" }
+  - { title: "I Don't Wanna Play House", artist: "Tammy Wynette", album: "Take Me To Your World/I Don't Want To Play House", time: "2:36", url: "https://music.apple.com/us/album/i-dont-wanna-play-house/1238967364?i=1238968247" }
+  - { title: "All I Want Is a Life", artist: "Tim McGraw", album: "All I Want", time: "3:33", url: "https://music.apple.com/us/album/all-i-want-is-a-life/260041522?i=260041535" }
+  - { title: "Humble and Kind", artist: "Tim McGraw", album: "Damn Country Music (Deluxe Edition)", time: "4:20", url: "https://music.apple.com/us/album/humble-and-kind/1440934953?i=1440935153" }
+  - { title: "The Trouble With Never", artist: "Tim McGraw", album: "A Place in the Sun", time: "4:14", url: "https://music.apple.com/us/album/the-trouble-with-never/68875720?i=68874559" }
+  - { title: "Real Good Man", artist: "Tim McGraw", album: "Tim McGraw and The Dancehall Doctors", time: "4:15", url: "https://music.apple.com/us/album/real-good-man/68881169?i=68880494" }
+  - { title: "Beer for My Horses (feat. Willie Nelson)", artist: "Toby Keith", album: "Unleashed", time: "3:24", url: "https://music.apple.com/us/album/beer-for-my-horses-feat-willie-nelson/1440510902?i=1440510908" }
+  - { title: "Wacky Tobaccy", artist: "Toby Keith", album: "Wacky Tobaccy - Single", time: "3:02", url: "https://music.apple.com/us/album/wacky-tobaccy/1248009489?i=1248009793" }
+  - { title: "Highwayman", artist: "Highwaymen", album: "Highwayman", time: "3:03", url: "https://music.apple.com/us/album/highwayman/192743964?i=192743989" }
+  - { title: "Dixieland Delight", artist: "Alabama", album: "Greatest Hits, Vol. 2", time: "5:22", url: "https://music.apple.com/us/album/dixieland-delight/254949627?i=254949673" }
+  - { title: "Have The Heart (feat. Dolly Parton)", artist: "Post Malone", album: "F-1 Trillion (Long Bed)", time: "3:03", url: "https://music.apple.com/us/album/have-the-heart-feat-dolly-parton/1762471747?i=1762472264" }
+  - { title: "Choosin' Texas", artist: "Ella Langley", album: "Choosin' Texas - Single", time: "3:52", url: "https://music.apple.com/us/album/choosin-texas/1844932149?i=1844932150" }
+  - { title: "Worst Way", artist: "Riley Green", album: "Don't Mind If I Do (Deluxe)", time: "3:40", url: "https://music.apple.com/us/album/worst-way/1832730457?i=1832730696" }
+  - { title: "Songs About Me", artist: "Trace Adkins", album: "Songs About Me", time: "3:24", url: "https://music.apple.com/us/album/songs-about-me/714879845?i=714879852" }

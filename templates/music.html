@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block main %}
+{% set s = music.stats %}
+<section class="wrap page-head">
+  <p class="kicker">Discography</p>
+  <h1>What I've been listening to</h1>
+  <p class="lede">My playlists, pressed to vinyl. Each groove band is one track, as wide as the track is long,
+    the way it is on a real record.</p>
+</section>
+
+{% if music.releases %}
+<section class="wrap section">
+  <div class="book-stats music-stats">
+    <div><b>{{ s.tracks }}</b><span>tracks</span></div>
+    {% if s.hours >= 1 %}<div><b>{{ "%.1f" | format(s.hours) }}</b><span>hours of music</span></div>
+    {% else %}<div><b>{{ s.minutes }}</b><span>minutes of music</span></div>{% endif %}
+    <div><b>{{ s.artists }}</b><span>artists</span></div>
+    {% if s.top_artist and s.top_artist[1] > 1 %}<div><b>{{ s.top_artist[1] }}</b><span>tracks by {{ s.top_artist[0] }}, most-featured artist</span></div>{% endif %}
+  </div>
+</section>
+
+{% for r in music.releases %}
+<section class="wrap section release c-{{ r.color }}" id="{{ r.slug }}">
+  <div class="record-col">
+    <div class="record" style="--n:{{ r.tracks | length }}">
+      <div class="sleeve">
+        <p class="sleeve-top"><span>{{ r.catalog }}</span><span>33⅓</span></p>
+        <p class="sleeve-title" style="--k:{{ r.title_k }}">{{ r.title }}</p>
+        <div class="sleeve-bars" aria-hidden="true">{% for t in r.tracks %}<i style="flex-grow:{{ t.seconds or 1 }}"></i>{% endfor %}</div>
+      </div>
+      <div class="disc">{{ r.svg }}</div>
+    </div>
+    <p class="cue" aria-live="polite"><em>Hover a groove to find its track.</em></p>
+  </div>
+
+  <div class="liner">
+    <p class="kicker">{{ r.catalog }}{% if r.date %} · {{ r.date.year }}{% endif %} · {{ r.tracks | length }} tracks · {{ r.runtime }}</p>
+    <h2>{{ r.title }}</h2>
+    {% if r.note %}<div class="liner-note">{{ r.note | md }}</div>{% endif %}
+    {% if r.url %}
+    <p class="release-links">
+      {% if r.embed %}<button type="button" class="play" data-embed="{{ r.embed }}" data-title="{{ r.title }}" aria-expanded="false" hidden>▶ Play here</button>{% endif %}
+      <a href="{{ r.url }}">Open in Apple Music ↗</a>
+    </p>
+    <div class="player"></div>
+    {% endif %}
+    <ol class="tracks">
+      {% for t in r.tracks %}
+      <li data-title="{{ t.title }}" data-artist="{{ t.artist_label }}" data-album="{{ t.album or '' }}" data-time="{{ t.time_label }}">
+        <span class="n">{{ '%02d' % loop.index }}</span>
+        <span class="t">{% if t.url %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}<span class="a">{{ t.artist_label }}</span></span>
+        <span class="d">{{ t.time_label }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endfor %}
+{% else %}
+<section class="wrap section">
+  <p class="empty">The first record is still at the pressing plant.</p>
+</section>
+{% endif %}
+{% endblock %}

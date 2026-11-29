@@ -48,6 +48,62 @@
     });
   }
 
+  // ---- music: a groove and its track light up together; long tracklists fold; the player loads on demand
+  document.querySelectorAll(".release").forEach((rel) => {
+    const list = rel.querySelector(".tracks");
+    const rows = [...list.children];
+    const bands = [...rel.querySelectorAll(".vinyl .band")];
+    const bars = [...rel.querySelectorAll(".sleeve-bars i")];
+    const cue = rel.querySelector(".cue");
+    const hint = cue.innerHTML;
+    const mark = (i) => {
+      [rows, bands, bars].forEach((els) => els.forEach((el, j) => el.classList.toggle("on", j === i)));
+      if (i == null) { cue.innerHTML = hint; return; }
+      const d = rows[i].dataset;
+      const bits = [d.artist, d.album, d.time].filter(Boolean).map(esc).join(" · ");
+      cue.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${esc(d.title)} <span>· ${bits}</span>`;
+    };
+    rows.forEach((r, i) => {
+      r.addEventListener("mouseenter", () => mark(i));
+      r.addEventListener("focusin", () => mark(i));
+    });
+    bands.forEach((b, i) => {
+      b.addEventListener("mouseenter", () => mark(i));
+      b.addEventListener("click", () => mark(i));   // touch
+    });
+    list.addEventListener("mouseleave", () => mark(null));
+    rel.querySelector(".vinyl").addEventListener("mouseleave", () => mark(null));
+
+    if (rows.length > 15) {
+      list.classList.add("folded");
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "more-tracks";
+      const label = () => (more.textContent = list.classList.contains("folded")
+        ? `Show all ${rows.length} tracks` : "Show fewer");
+      label();
+      more.addEventListener("click", () => { list.classList.toggle("folded"); label(); });
+      list.after(more);
+    }
+
+    const play = rel.querySelector(".play");
+    if (play) {
+      const box = rel.querySelector(".player");
+      play.hidden = false;
+      play.addEventListener("click", () => {
+        const on = !rel.classList.contains("playing");
+        rel.classList.toggle("playing", on);
+        play.setAttribute("aria-expanded", String(on));
+        play.textContent = on ? "■ Close player" : "▶ Play here";
+        box.innerHTML = on
+          ? `<iframe title="Apple Music player: ${esc(play.dataset.title)}" src="${esc(play.dataset.embed)}" ` +
+            `allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" ` +
+            `sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>`
+          : "";
+      });
+    }
+  });
+
   // ---- notes: tag filter (also reads #tag from the URL)
   const filter = document.querySelector(".tag-filter");
   if (filter) {
