@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pub %}
+{% block main %}
+<section class="wrap page-head">
+  <p class="kicker">Research</p>
+  <h1>Papers, preprints &amp; projects</h1>
+  <p class="lede">I build computational methods to read tissue state from single-cell, spatial
+    and imaging data, mostly in the lung, through the lens of cancer and aging.</p>
+  <p class="legend"><sup>*</sup> equal contribution · <sup>†</sup> corresponding author ·
+    full list on <a href="{{ site.links | selectattr('label', 'equalto', 'Google Scholar') | map(attribute='url') | first }}">Google Scholar</a></p>
+</section>
+
+<section class="wrap section">
+  <header class="section-head"><h2>Publications</h2></header>
+  <div class="pubs">{% for p in research.publications %}{{ pub(p) }}{% endfor %}</div>
+</section>
+
+{% if research.preprints %}
+<section class="wrap section">
+  <header class="section-head"><h2>Preprints</h2></header>
+  <div class="pubs">{% for p in research.preprints %}{{ pub(p) }}{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <header class="section-head"><h2>Tools I've built</h2></header>
+  <div class="projects">
+    {% for p in research.projects %}
+    <article class="project">
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.blurb }}</p>
+      <p class="tags">{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section split">
+  <div>
+    <header class="section-head"><h2>Talks</h2></header>
+    <div class="pubs small">{% for p in research.talks %}{{ pub(p, false) }}{% endfor %}</div>
+  </div>
+  <div>
+    <header class="section-head"><h2>Posters</h2></header>
+    <div class="pubs small">{% for p in research.posters %}{{ pub(p, false) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="wrap section split">
+  <div>
+    <header class="section-head"><h2>Service</h2></header>
+    <ul class="plain">{% for s in research.service %}<li>{{ s }}</li>{% endfor %}</ul>
+  </div>
+  <div>
+    <header class="section-head"><h2>Awards</h2></header>
+    <ul class="plain">{% for s in research.awards %}<li>{{ s }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endblock %}

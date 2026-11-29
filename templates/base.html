@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{% block description %}{{ site.name }} — {{ site.tagline }}. Single-cell and spatial genomics of aging and cancer.{% endblock %}">
+  <meta property="og:title" content="{% if title %}{{ title }} · {% endif %}{{ site.name }}">
+  <meta property="og:image" content="{{ site.url }}/{{ site.photo }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23b4532a'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='%23f6f1e7' font-family='Georgia,serif' font-style='italic'>v</text></svg>">
+  <link rel="alternate" type="application/atom+xml" title="Paper notes" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/static/style.css?v={{ build_id }}">
+  <script>
+    // set theme before paint to avoid a flash
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  {% block head %}{% endblock %}
+</head>
+<body class="page-{{ nav or 'other' }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="/">{{ site.short_name }}<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="/research/" {% if nav == 'research' %}aria-current="page"{% endif %}>Research</a>
+        <a href="/notes/" {% if nav == 'notes' %}aria-current="page"{% endif %}>Notes</a>
+        <a href="/books/" {% if nav == 'books' %}aria-current="page"{% endif %}>Bookshelf</a>
+        <a href="/{{ site.cv }}" class="cv-link">CV<span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <div class="colophon-links">
+        {% for l in site.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <p>© {{ year }} {{ site.name }} · Set in Fraunces &amp; Source Serif · Built with a few hundred lines of Python.</p>
+    </div>
+  </footer>
+  <script src="/static/site.js?v={{ build_id }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

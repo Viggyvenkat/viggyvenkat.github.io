@@ -1,0 +1,56 @@
+# Everything about you that appears on the site lives here.
+name: Vignesh V. Venkat
+short_name: Vignesh
+tagline: Computational biologist
+url: https://viggyvenkat.github.io
+photo: images/headshot.jpg
+cv: cv/Resume.pdf
+
+# Shown under your name on the home page. Markdown is allowed.
+bio: |
+  I study how tissues change with **aging** and **cancer**, using single-cell and
+  spatial transcriptomics, machine learning, and a lot of careful plotting.
+
+  I'm an M.S. student in Biomedical Data Science at the **Icahn School of Medicine
+  at Mount Sinai**, working with Alexander Tsankov
+  on senescence programs in the human lung. Before that I studied Computer Science and
+  Cognitive Science at **Rutgers**, where I still work with Subhajyoti De on the
+  tumor microenvironment.
+
+# One line about what you're doing right now. Update it whenever.
+now: >
+  Writing my thesis on spatial and disease-related dynamics of lung
+  senescence-marker-associated programs (CDKN1A vs. CDKN2A niches with 10x Xenium).
+
+links:
+  - { label: Email,          url: "mailto:vignesh.v2003@gmail.com" }
+  - { label: Google Scholar, url: "https://scholar.google.com/citations?user=O3OaZJMAAAAJ&hl=en" }
+  - { label: ORCID,          url: "https://orcid.org/0009-0001-9847-7741" }
+  - { label: GitHub,         url: "https://github.com/Viggyvenkat" }
+  - { label: LinkedIn,       url: "https://www.linkedin.com/in/vv-venkat" }
+
+interests:
+  Areas: [Computational biology, AI/ML for biology, Statistical modeling]
+  Methods: [Deep learning, Computer vision, Tabular models, Probabilistic algorithms]
+  Applications: [Cancer biology, Tumor microenvironment, Microbiome, Senescence, Aging]
+
+path:
+  - when: 2025 – now
+    what: M.S., Biomedical Data Science
+    where: Icahn School of Medicine at Mount Sinai
+    note: Graduate researcher, Tsankov Lab · NIH SenNet consortium
+  - when: 2023 – now
+    what: Research Assistant
+    where: De Lab, Rutgers Cancer Institute
+    note: Built OncoTerrain and EON
+  - when: 2023
+    what: Web/AI Intern
+    where: News Corp Global Technology
+    note: Most Innovative Award, global hackathon
+  - when: 2022 – 2023
+    what: Research Assistant
+    where: PROMiS Lab, Rutgers Institute for Health
+    note: Built Hygieia
+  - when: 2021 – 2025
+    what: B.S., Computer Science & Cognitive Science
+    where: Rutgers University, New Brunswick

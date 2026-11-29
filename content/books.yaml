@@ -1,0 +1,39 @@
+# Your bookshelf. Transcribed from Goodreads (Read shelf, Nov 2026).
+#
+#   rating: 1-5, or leave it out if you haven't rated it
+#   read:   YYYY-MM-DD, or leave it out if you don't remember
+#   genre:  fantasy | scifi | literary | philosophy   (colors the spine)
+#   note:   optional one-liner that shows on hover. Fill these in over time!
+#   series: optional, groups books visually
+
+- { title: "1984", author: George Orwell, rating: 4, read: 2019-08-16, genre: literary }
+- { title: Dune, author: Frank Herbert, rating: 4, read: 2020-11-19, genre: scifi, series: Dune }
+- { title: Dune Messiah, author: Frank Herbert, rating: 3, read: 2020-11-28, genre: scifi, series: Dune }
+- { title: Children of Dune, author: Frank Herbert, rating: 3, read: 2020-12-10, genre: scifi, series: Dune }
+- { title: Frankenstein, author: Mary Shelley, rating: 5, read: 2020-12-12, genre: literary }
+- { title: Don Quixote, author: Miguel de Cervantes, rating: 3, read: 2020-12-27, genre: literary }
+- { title: Pride and Prejudice, author: Jane Austen, rating: 5, read: 2021-01-02, genre: literary }
+- { title: The Hobbit, author: J.R.R. Tolkien, rating: 4, read: 2021-01-08, genre: fantasy, series: Middle-earth }
+- { title: The Fellowship of the Ring, author: J.R.R. Tolkien, rating: 4, read: 2021-01-12, genre: fantasy, series: Middle-earth }
+- { title: The Two Towers, author: J.R.R. Tolkien, rating: 4, read: 2021-01-19, genre: fantasy, series: Middle-earth }
+- { title: Wuthering Heights, author: Emily Brontë, rating: 5, read: 2021-01-23, genre: literary }
+- { title: The Return of the King, author: J.R.R. Tolkien, rating: 4, read: 2021-01-29, genre: fantasy, series: Middle-earth }
+- { title: A Portrait of the Artist as a Young Man, author: James Joyce, rating: 2, read: 2021-02-03, genre: literary }
+- { title: The Book Thief, author: Markus Zusak, rating: 2, read: 2021-02-04, genre: literary }
+- { title: The Count of Monte Cristo, author: Alexandre Dumas, rating: 5, read: 2021-02-19, genre: literary }
+- { title: "Mistborn: The Final Empire", author: Brandon Sanderson, rating: 5, read: 2021-02-26, genre: fantasy, series: Mistborn }
+- { title: The Bluest Eye, author: Toni Morrison, rating: 3, read: 2021-03-21, genre: literary }
+- { title: The Well of Ascension, author: Brandon Sanderson, rating: 4, read: 2021-03-22, genre: fantasy, series: Mistborn }
+- { title: The Hero of Ages, author: Brandon Sanderson, rating: 4, read: 2021-04-04, genre: fantasy, series: Mistborn }
+- { title: Crime and Punishment, author: Fyodor Dostoevsky, rating: 3, read: 2023-12-13, genre: literary }
+- { title: Meditations, author: Marcus Aurelius, rating: 4, read: 2024-01-09, genre: philosophy }
+- { title: The Eye of the World, author: Robert Jordan, rating: 4, read: 2024-01-28, genre: fantasy, series: The Wheel of Time }
+- { title: The Great Hunt, author: Robert Jordan, rating: 4, read: 2024-03-16, genre: fantasy, series: The Wheel of Time }
+- { title: The Dragon Reborn, author: Robert Jordan, rating: 5, read: 2024-04-22, genre: fantasy, series: The Wheel of Time }
+- { title: The Shadow Rising, author: Robert Jordan, rating: 5, read: 2024-06-10, genre: fantasy, series: The Wheel of Time }
+- { title: The Fires of Heaven, author: Robert Jordan, rating: 5, read: 2024-07-30, genre: fantasy, series: The Wheel of Time }
+- { title: Foundation, author: Isaac Asimov, rating: 5, genre: scifi, series: Foundation }
+- { title: Foundation and Empire, author: Isaac Asimov, rating: 5, genre: scifi, series: Foundation }
+- { title: Second Foundation, author: Isaac Asimov, rating: 3, read: 2025-01-17, genre: scifi, series: Foundation }
+- { title: East of Eden, author: John Steinbeck, read: 2026-11-29, genre: literary }
+- { title: For Whom the Bell Tolls, author: Ernest Hemingway, genre: literary }

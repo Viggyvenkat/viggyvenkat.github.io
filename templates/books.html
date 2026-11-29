@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import stars %}
+{% block main %}
+{% set s = books.stats %}
+<section class="wrap page-head">
+  <p class="kicker">Bookshelf</p>
+  <h1>What I've been reading</h1>
+  <p class="lede">Mostly long fantasy series and the classics I said I'd get to. Hover or tap a spine.</p>
+</section>
+
+<section class="wrap section">
+  <div class="book-stats">
+    <div><b>{{ s.count }}</b><span>books</span></div>
+    <div><b>{{ s.five_star }}</b><span>five-star reads</span></div>
+    <div><b>{{ "%.1f" | format(s.avg) }}</b><span>average rating</span></div>
+    {% if s.top_author %}<div><b>{{ s.top_author[1] }}</b><span>by {{ s.top_author[0] }}, most-read author</span></div>{% endif %}
+  </div>
+  <div class="genre-bar" role="img" aria-label="Genre mix: {% for k, label, c, pct in s.genres %}{{ label }} {{ c }}{{ ', ' if not loop.last }}{% endfor %}">
+    {% for k, label, c, pct in s.genres %}<span class="g-{{ k }}" style="width:{{ pct }}%"></span>{% endfor %}
+  </div>
+  <ul class="genre-legend">
+    {% for k, label, c, pct in s.genres %}<li><i class="g-{{ k }}"></i>{{ label }} <span>{{ c }}</span></li>{% endfor %}
+  </ul>
+</section>
+
+<section class="wrap section">
+  <div class="book-card" aria-live="polite">
+    <p class="hint">Pick a book off the shelf ↓</p>
+  </div>
+
+  {% for label, shelf in books.shelves %}
+  <div class="shelf">
+    <h2 class="shelf-label">{{ label }}</h2>
+    <div class="shelf-row">
+      {% for b in shelf %}
+      <button type="button"
+        class="spine g-{{ b.genre }} s{{ b.shade }}"
+        style="--h:{{ b.height }}px;--w:{{ b.width | round(1) }}px"
+        data-title="{{ b.title }}" data-author="{{ b.author }}"
+        data-rating="{{ b.rating or '' }}" data-read="{{ b.read | date('%B %Y') if b.read else '' }}"
+        data-genre="{{ b.genre_label }}" data-series="{{ b.series or '' }}" data-note="{{ b.note or '' }}">
+        <span class="spine-title">{{ b.title }}</span>
+        {% if b.rating == 5 %}<span class="spine-star" aria-hidden="true">★</span>{% endif %}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <details class="book-list">
+    <summary>See everything as a list</summary>
+    <table>
+      <thead><tr><th>Title</th><th>Author</th><th>Rating</th><th>Read</th></tr></thead>
+      <tbody>
+        {% for b in books.all | sort(attribute='title') %}
+        <tr><td>{{ b.title }}</td><td>{{ b.author }}</td>
+          <td>{% if b.rating %}{{ stars(b.rating) }}{% else %}—{% endif %}</td>
+          <td>{{ b.read | date('%b %Y') if b.read else '—' }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+</section>
+{% endblock %}

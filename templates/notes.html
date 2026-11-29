@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import note_item %}
+{% block main %}
+<section class="wrap page-head">
+  <p class="kicker">Paper notes</p>
+  <h1>Papers I've read and liked</h1>
+  <p class="lede">Short write-ups of papers that changed how I think, or that I keep arguing with.
+    Subscribe via <a href="/feed.xml">RSS</a>.</p>
+</section>
+
+<section class="wrap section">
+  {% if tags %}
+  <div class="tag-filter" role="group" aria-label="Filter by tag">
+    <button type="button" class="on" data-tag="">All</button>
+    {% for t in tags %}<button type="button" data-tag="{{ t }}">#{{ t }}</button>{% endfor %}
+  </div>
+  {% endif %}
+  {% if notes %}
+    <div class="notes-list">{% for n in notes %}{{ note_item(n) }}{% endfor %}</div>
+  {% else %}
+    <p class="empty">Nothing here yet. The first notes are on their way.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,104 @@
+# Publications, preprints, projects, talks, posters, service.
+#
+# Author strings: write your own name exactly as `me` below and it gets bolded.
+#   *  = equal contribution     † = corresponding author
+# `selected: true` puts a paper on the home page.
+
+me: Vignesh V. Venkat
+
+publications:
+  - title: Coordinated micro-environmental state changes are linked to an increase in aggressiveness in lung carcinomas
+    authors: "Vignesh V. Venkat†, …, & Subhajyoti De†"
+    venue: Communications Biology
+    year: 2026
+    status: accepted · bioRxiv 2024
+    tag: OncoTerrain
+    selected: true
+    summary: >
+      A transcriptomic framework that tracks malignancy-associated cell states across
+      single-cell, spatial and bulk data, and links them to aggressive niches and patient risk.
+    links:
+      paper: https://doi.org/10.1038/s42003-026-11499-9
+
+  - title: Cellular hallmarks and aging clock of the human lung parenchyma
+    authors: "Ke Xu*, Grace S. Kim*, Atharva Bhagwat*, Sepideh E. Meimand, Vignesh V. Venkat, …, & Alexander M. Tsankov†"
+    venue: Nature Communications
+    year: 2026
+    selected: true
+    summary: >
+      A single-cell and spatial atlas of how the human lung ages, including a cellular
+      "clock" of the parenchyma.
+    links:
+      paper: https://www.nature.com/articles/s41467-026-75427-5
+
+  - title: >-
+      Investigating genes associated with heart failure, atrial fibrillation, and other
+      cardiovascular diseases, and predicting disease using machine learning techniques
+      for translational research and precision medicine
+    authors: "Vignesh V. Venkat*, Habiba Abdelhalim*, …, & Zeeshan Ahmed†"
+    venue: Genomics
+    year: 2023
+    selected: true
+    links:
+      paper: https://doi.org/10.1016/j.ygeno.2023.110584
+
+  - title: Artificial Intelligence, Healthcare, Clinical Genomics, and Pharmacogenomics Approaches in Precision Medicine
+    authors: "Habiba Abdelhalim*, Asude Berber*, …, Vignesh V. Venkat, …, & Zeeshan Ahmed†"
+    venue: Frontiers in Genetics
+    year: 2022
+    links:
+      paper: https://doi.org/10.3389/fgene.2022.929736
+
+preprints:
+  - title: Deconstructing evolutionary histories of complex genomic rearrangements in lung malignancies
+    authors: "Xiaoju Hu, Vignesh V. Venkat, …, & Subhajyoti De†"
+    venue: bioRxiv
+    year: 2024
+    links:
+      preprint: https://doi.org/10.1101/2024.11.11.623122
+
+projects:
+  - name: OncoTerrain
+    blurb: >
+      Annotates malignancy-associated cell states across single-cell, spatial and bulk
+      RNA-seq, and connects microenvironmental states to aggressive spatial niches and
+      survival-based risk in early-stage lung cancer.
+    tags: [single-cell, spatial, survival]
+  - name: EON
+    blurb: >
+      Transformer-ensemble computer-vision models that predict conserved, pan-carcinoma
+      cellular states (derived with NMF) directly from tissue images.
+    tags: [computer vision, histology, transformers]
+  - name: Hygieia
+    blurb: >
+      A portable AI/ML pipeline for fast analysis of bulk RNA-seq data, built for
+      downstream genomic and translational research.
+    tags: [pipeline, bulk RNA-seq, ML]
+
+talks:
+  - title: OncoTerrain (presented as Oncoordinate) captures microenvironmental state dynamics and identifies aggressive niches in tumors
+    authors: "Vignesh V. Venkat et al."
+    venue: International Conference on Intelligent Biology and Medicine · Buffalo, NY
+    year: 2026
+
+posters:
+  - title: Human cellular clock of the aging lung parenchyma
+    authors: "Ke Xu, Sepideh E. Meimand, Vignesh V. Venkat"
+    venue: SenNet Cell-ebration of Scientific Accomplishments · Washington, D.C.
+    year: 2026
+  - title: OncoTerrain (presented as MESAM) tracks multi-scale changes in tissue microenvironment across different stages of lung cancer development
+    authors: "Vignesh V. Venkat, et al."
+    venue: Mechanisms and Models of Cancer, Cold Spring Harbor Laboratory
+    year: 2024
+  - title: "Hygieia: AI/ML pipeline integrating healthcare and genomics data to investigate genes associated with targeted disorders and predict disease"
+    authors: "William Degroat, Vignesh V. Venkat, et al."
+    venue: MLCSB, ISMB · Lyon, France
+    year: 2023
+
+service:
+  - "Reviewer — Signal Transduction and Targeted Therapy (2026), BMC Genomics (2026), NAR Cancer (2025)"
+
+awards:
+  - "Most Innovative Award — News Corp Global Hackathon, 2023"
+  - "Dean's List — Rutgers University, School of Arts and Sciences, 2024"
+  - "Road to Silicon Valley Program — Rutgers Business School, 2021–2025"

@@ -1,0 +1,39 @@
+{% macro pub(p, show_summary=true) %}
+<article class="pub">
+  <div class="pub-year">{{ p.year }}</div>
+  <div class="pub-body">
+    <h3 class="pub-title">
+      {% if p.links and (p.links.paper or p.links.preprint) %}
+        <a href="{{ p.links.paper or p.links.preprint }}">{{ p.title }}</a>
+      {% else %}{{ p.title }}{% endif %}
+      {% if p.tag %}<span class="pill">{{ p.tag }}</span>{% endif %}
+    </h3>
+    <p class="pub-authors">{{ p.authors_html }}</p>
+    <p class="pub-venue"><em>{{ p.venue }}</em>{% if p.status %} · {{ p.status }}{% endif %}</p>
+    {% if show_summary and p.summary %}<p class="pub-summary">{{ p.summary }}</p>{% endif %}
+    {% if p.links %}
+    <p class="pub-links">
+      {% for k, v in p.links.items() %}<a href="{{ v }}">{{ k }}</a>{% endfor %}
+    </p>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro stars(n) -%}
+<span class="stars" aria-label="{{ n }} out of 5 stars">{% for i in range(5) %}<span class="{{ 'on' if i < n else 'off' }}">★</span>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro note_item(n) %}
+<article class="note-item" data-tags="{{ n.tags | join(' ') }}">
+  <time datetime="{{ n.date }}">{{ n.date | date('%b %-d, %Y') }}</time>
+  <div>
+    <h3><a href="{{ n.url }}">{{ n.title }}</a>{% if n.draft %} <span class="pill draft">draft</span>{% endif %}</h3>
+    {% if n.tldr %}<p class="tldr">{{ n.tldr }}</p>{% endif %}
+    <p class="meta">
+      {% if n.paper.venue %}<em>{{ n.paper.venue }}</em>{% if n.paper.year %} {{ n.paper.year }}{% endif %} · {% endif %}{{ n.minutes }} min
+      {% for t in n.tags %}<span class="tag">#{{ t }}</span>{% endfor %}
+    </p>
+  </div>
+</article>
+{% endmacro %}
