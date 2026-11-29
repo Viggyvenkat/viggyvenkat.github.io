@@ -30,12 +30,10 @@ publications:
     authors: "Vignesh V. Venkat†, Xiaoju Hu, Antara Biswas, Ahan Shankwalkar, Ankit Saxena, Jyoti Malhotra, Gregory Riedlinger, & Subhajyoti De†"
     venue: Communications Biology
     year: 2026
-    status: accepted · bioRxiv 2024
-    tag: OncoTerrain
     lab: de
     summary: >
-      A transcriptomic framework that tracks malignancy-associated cell states across
-      single-cell, spatial and bulk data, and links them to aggressive niches and patient risk.
+      A transcriptomic framework that tracks malignancy-associated cell states 
+      and links them to aggressive niches and patient risk.
     links:
       paper: https://doi.org/10.1038/s42003-026-11499-9
 
@@ -45,8 +43,7 @@ publications:
     year: 2026
     lab: tsankov
     summary: >
-      A single-cell and spatial atlas of how the human lung ages, including a cellular
-      "clock" of the parenchyma.
+      A single-cell and spatial atlas of how the human lung ages.
     links:
       paper: https://www.nature.com/articles/s41467-026-75427-5
 
