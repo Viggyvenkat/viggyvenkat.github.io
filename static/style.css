@@ -212,6 +212,9 @@ a.tag:hover { color: var(--orange); }
 .path p { margin: .15rem 0 0; font-size: .93rem; color: var(--muted); }
 .path .thesis { margin-top: .6rem; padding: .6rem .9rem; border-left: 2px solid var(--green); background: var(--hush); color: var(--ink-2); border-radius: 0 var(--radius) var(--radius) 0; }
 .path .thesis .label { display: block; font-style: normal; font-size: .68rem; margin-bottom: .15rem; color: var(--green); }
+.path .thesis a { color: var(--ink); text-decoration-color: var(--green); }
+.path .thesis a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.path .thesis-venue { color: var(--muted); font-size: .88rem; }
 
 /* ---------------------------------------------------------------- interests */
 .interests { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); }

@@ -50,7 +50,11 @@
       <div>
         <b>{{ p.what }}</b> <span class="where">· {{ p.where }}</span>
         {% if p.note %}<p>{{ p.note }}</p>{% endif %}
-        {% if p.thesis %}<p class="thesis"><span class="label">Thesis</span>{{ p.thesis | mdi }}</p>{% endif %}
+        {% for key, label in [('thesis', 'Thesis'), ('capstone', 'Capstone')] if p[key] %}
+        {% set pub = pubs_by_title.get(p[key].strip().lower()) %}
+        {% set url = pub and ((pub.links or {}).paper or (pub.links or {}).preprint) %}
+        <p class="thesis"><span class="label">{{ label }}</span>{% if url %}<a href="{{ url }}">{{ p[key] | mdi }}</a>{% else %}{{ p[key] | mdi }}{% endif %}{% if pub %} <span class="thesis-venue">· <em>{{ pub.venue }}</em> {{ pub.year }}</span>{% endif %}</p>
+        {% endfor %}
       </div>
     </li>
     {% endfor %}

@@ -134,13 +134,14 @@ posters:
     authors: "Vignesh V. Venkat, et al."
     venue: Mechanisms and Models of Cancer · Cold Spring Harbor Laboratory
     year: 2024
+    links:
+      program: "https://meetings.cshl.edu/abstracts.aspx?meet=CANCER&year=24"
   - title: "Hygieia: AI/ML pipeline integrating healthcare and genomics data to investigate genes associated with targeted disorders and predict disease"
     authors: "William DeGroat, Vignesh V. Venkat, et al."
     venue: MLCSB, ISMB · Lyon, France
     year: 2023
 
 service:
-  - { year: 2026, what: Signal Transduction and Targeted Therapy, role: Reviewer }
   - { year: 2026, what: BMC Genomics, role: Reviewer }
   - { year: 2025, what: NAR Cancer, role: Reviewer }
 

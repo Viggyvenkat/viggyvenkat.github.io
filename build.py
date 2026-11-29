@@ -370,8 +370,10 @@ def build(include_drafts: bool = False) -> None:
     # inline Markdown (no wrapping <p>), e.g. *gene names* in short fields
     env.filters["mdi"] = lambda t: Markup(re.sub(r"^<p>(.*)</p>$", r"\1", str(render_md(t)), flags=re.S))
     env.filters["date"] = lambda d, f="%b %-d, %Y": d.strftime(f) if d else ""
+    pubs_by_title = {p["title"].strip().lower(): p
+                     for sec in ("publications", "preprints") for p in research.get(sec) or []}
     env.globals.update(site=site, year=dt.date.today().year, build_id=str(int(t0)),
-                       labs_by_id=research["labs_by_id"])
+                       labs_by_id=research["labs_by_id"], pubs_by_title=pubs_by_title)
 
     if OUT.exists():
         shutil.rmtree(OUT)
