@@ -431,7 +431,8 @@ def record_svg(r: dict) -> Markup:
     bands, grooves, rr = [], [], R_OUT
     for i, s in enumerate(secs):
         w = s * scale
-        bands.append(f'<circle class="band" data-i="{i}" r="{rr - w / 2:.2f}" stroke-width="{w:.2f}"/>')
+        bands.append(f'<circle class="band" data-i="{i}" r="{rr - w / 2:.2f}" stroke-width="{w:.2f}" '
+                     f'style="--w:{w:.2f}px"/>')
         k = rr - 0.5
         while k > rr - w + 0.25:
             grooves.append(f'<circle r="{k:.2f}"/>')
