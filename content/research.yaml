@@ -8,22 +8,37 @@ me: Vignesh V. Venkat
 
 # Each lab becomes one cluster in the home-page UMAP (Fig. 1).
 # color: orange | white | green  (the only colours the site uses)
+# did:   one sentence shown in the panel under the UMAP (markdown allowed)
+# Cluster area on the UMAP is proportional to the median impact factor of the
+# lab's published venues (see impact_factors below; preprints are skipped).
 labs:
   - id: tsankov
     name: Tsankov Lab
     place: Icahn School of Medicine at Mount Sinai
     years: 2025 – now
     color: orange
+    did: Mapping how senescence-marker programs (*CDKN1A* vs. *CDKN2A* niches) shift across the aging and diseased human lung with 10x Xenium spatial transcriptomics.
   - id: de
     name: De Lab
     place: Rutgers Cancer Institute
     years: 2023 – now
     color: white
+    did: Building OncoTerrain and EON to track malignancy-associated microenvironmental states in lung cancer across single-cell, spatial and histology data.
   - id: ahmed
     name: Ahmed Lab
     place: Rutgers Institute for Health
     years: 2022 – 2023
     color: green
+    did: Built machine-learning pipelines, including Hygieia, that combine clinical and genomic data to find genes linked to cardiovascular disease and predict it.
+
+# Journal Impact Factors (Clarivate JCR 2025, released June 2026). Venue names
+# must match `venue:` on the papers exactly. Double-check these against JCR.
+impact_factors:
+  Nature Communications: 18.1
+  Communications Biology: 5.8
+  Genomics: 3.5
+  Frontiers in Genetics: 3.0
+  Software Impacts: 1.9
 
 publications:
   - title: Coordinated micro-environmental state changes are linked to an increase in aggressiveness in lung carcinomas

@@ -25,6 +25,7 @@
       {% for lab in research.labs %}
       <div class="lab-panel" data-lab="{{ lab.id }}" style="--c:{{ lab.css_color }}" hidden>
         <p class="lab-meta"><b>{{ lab.name }}</b> · {{ lab.place }} · {{ lab.years }}</p>
+        {% if lab.did %}<p class="lab-did">{{ lab.did | mdi }}</p>{% endif %}
         <ol>
           {% for p in lab.papers %}
           {% set url = (p.links or {}).paper or (p.links or {}).preprint %}

@@ -105,7 +105,6 @@ nav[aria-label="Main"] a[aria-current="page"] { color: var(--ink); border-bottom
   fill: var(--c); opacity: .8; transition: opacity .25s;
   animation: fade-in .9s ease-out backwards; animation-delay: calc(var(--i) * 140ms + 100ms);
 }
-.embed .stray circle { fill: var(--white); opacity: .18; }
 .embed .lab-name { font: 500 12.5px var(--mono); fill: var(--c); letter-spacing: .03em; transition: opacity .25s; }
 .embed .lab-sub { font: 10px var(--mono); fill: var(--white); opacity: .5; transition: opacity .25s; }
 .embed .axis { font: 9px var(--mono); fill: var(--white); opacity: .4; }
@@ -133,6 +132,7 @@ nav[aria-label="Main"] a[aria-current="page"] { color: var(--ink); border-bottom
 }
 .lab-meta { margin: 0 0 .4rem; font-size: .9rem; color: var(--muted); }
 .lab-meta b { color: var(--ink); font-weight: 600; }
+.lab-did { margin: 0 0 .7rem; line-height: 1.45; }
 .lab-panel ol { margin: 0; padding-left: 1.2rem; }
 .lab-panel li { padding: .3rem 0; line-height: 1.4; }
 .lab-panel li::marker { color: var(--c); font-family: var(--mono); font-size: .8rem; }

@@ -14,6 +14,7 @@ import datetime as dt
 import hashlib
 import html
 import math
+import statistics
 import random
 import re
 import shutil
@@ -108,30 +109,29 @@ def parse_read(v) -> tuple[dt.date | None, str]:
 # blob = (cx, cy, sx, sy, angle°, n_dots)
 LAB_SHAPES = {
     "tsankov": {
-        "blobs": [(365, 118, 40, 19, -15, 150), (425, 168, 28, 20, 35, 105),
-                  (330, 178, 24, 14, 15, 75), (398, 212, 16, 11, 0, 40)],
-        "label": (372, 56),
+        "blobs": [(368, 125, 30, 14, -15, 150), (416, 165, 21, 15, 35, 105),
+                  (340, 173, 18, 11, 15, 75), (394, 200, 12, 8, 0, 40),
+                  (376, 158, 22, 14, 10, 110)],   # core that fills the centre
+        "label": (372, 72),
     },
     "de": {
-        "blobs": [(128, 158, 32, 16, 35, 115), (172, 212, 30, 15, 52, 100),
-                  (205, 272, 28, 17, 75, 100), (112, 268, 21, 14, -10, 60),
-                  (250, 316, 15, 10, 20, 35)],
-        "label": (96, 98),
+        "blobs": [(150, 196, 26, 14, 40, 115), (182, 230, 24, 13, 55, 100),
+                  (150, 252, 18, 12, -10, 60), (204, 262, 20, 12, 70, 85),
+                  (230, 290, 11, 8, 20, 30)],
+        "label": (150, 128),
     },
     "ahmed": {
-        "blobs": [(392, 322, 30, 17, -12, 105), (448, 350, 19, 12, 25, 60),
-                  (346, 356, 13, 9, 0, 30)],
-        "label": (420, 408),
+        "blobs": [(372, 262, 30, 17, -12, 105), (428, 290, 19, 12, 25, 60),
+                  (326, 296, 13, 9, 0, 30)],
+        "label": (400, 348),
     },
 }
 
 
 def lab_embedding_svg(labs: list[dict], seed: int = 11) -> Markup:
     rnd = random.Random(seed)
-    w, h = 520, 440
-    out = [f'<svg class="embed" viewBox="0 0 {w} {h}" role="group" '
-           f'aria-label="Scatter plot in the style of a single-cell UMAP. Each cluster is a lab; '
-           f'select one to list its papers.">']
+    out = []
+    xs, ys = [], []   # everything drawn, so the viewBox can hug the content
     for i, lab in enumerate(labs):
         shape = LAB_SHAPES.get(lab["id"]) or {
             "blobs": [(80 + 140 * i, 220, 30, 18, 0, 120)], "label": (80 + 140 * i, 170)}
@@ -141,10 +141,18 @@ def lab_embedding_svg(labs: list[dict], seed: int = 11) -> Markup:
             f'<g class="cl" data-lab="{lab["id"]}" style="--c:{lab["css_color"]};--i:{i}" '
             f'tabindex="0" role="button" aria-label="{html.escape(lab["name"])}: {n_papers} paper{plural}">'
         )
-        for cx, cy, sx, sy, ang, n in shape["blobs"]:
+        # cluster area ∝ median impact factor: scale the blobs about their centroid
+        blobs = shape["blobs"]
+        tot = sum(b[5] for b in blobs)
+        gx = sum(b[0] * b[5] for b in blobs) / tot
+        gy = sum(b[1] * b[5] for b in blobs) / tot
+        k = lab.get("scale", 1.0)
+        blobs = [(gx + k * (cx - gx), gy + k * (cy - gy), k * sx, k * sy, ang, max(8, round(n * k)))
+                 for cx, cy, sx, sy, ang, n in blobs]
+        for cx, cy, sx, sy, ang, n in blobs:
             # invisible hit area so hovering between dots doesn't flicker
-            out.append(f'<ellipse class="hit" cx="{cx}" cy="{cy}" rx="{sx * 1.9:.0f}" '
-                       f'ry="{sy * 1.9:.0f}" transform="rotate({ang} {cx} {cy})"/>')
+            out.append(f'<ellipse class="hit" cx="{cx:.0f}" cy="{cy:.0f}" rx="{max(sx * 1.9, 18):.0f}" '
+                       f'ry="{max(sy * 1.9, 14):.0f}" transform="rotate({ang} {cx:.0f} {cy:.0f})"/>')
             a = math.radians(ang)
             for _ in range(n):
                 u, v = rnd.gauss(0, 0.7), rnd.gauss(0, 0.7)
@@ -152,19 +160,28 @@ def lab_embedding_svg(labs: list[dict], seed: int = 11) -> Markup:
                 x = cx + u * sx * math.cos(a) - v * sy * math.sin(a)
                 y = cy + u * sx * math.sin(a) + v * sy * math.cos(a)
                 out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rnd.uniform(1.3, 2.4):.1f}"/>')
+                xs.append(x); ys.append(y)
         lx, ly = shape["label"]
-        out.append(f'<text class="lab-name" x="{lx}" y="{ly}" text-anchor="middle">'
+        lx, ly = gx + k * (lx - gx), gy + k * (ly - gy)
+        ly += -12 if ly < gy else 12   # keep a little air between label and dots
+        out.append(f'<text class="lab-name" x="{lx:.0f}" y="{ly:.0f}" text-anchor="middle">'
                    f'{html.escape(lab["name"])}</text>')
-        out.append(f'<text class="lab-sub" x="{lx}" y="{ly + 15}" text-anchor="middle">'
-                   f'{n_papers} paper{plural}</text>')
+        sub = f'{n_papers} paper{plural}'
+        half = 4 * max(len(lab["name"]), len(sub))   # rough half-width of the label text
+        xs += [lx - half, lx + half]; ys += [ly - 12, ly + 18]
+        out.append(f'<text class="lab-sub" x="{lx:.0f}" y="{ly + 15:.0f}" text-anchor="middle">'
+                   f'{sub}</text>')
         out.append("</g>")
-    out.append('<g class="stray">')
-    for _ in range(14):
-        out.append(f'<circle cx="{rnd.uniform(30, w - 30):.1f}" cy="{rnd.uniform(40, h - 40):.1f}" '
-                   f'r="{rnd.uniform(1, 1.8):.1f}"/>')
-    out.append("</g>")
-    out.append(f'<text class="axis" x="16" y="{h - 8}">UMAP 1 →</text>'
-               f'<text class="axis" x="16" y="{h - 24}" transform="rotate(-90 16 {h - 24})">UMAP 2 →</text>')
+    pad, gutter = 8, 22   # gutter leaves room for the axis labels
+    x0, y0 = min(xs) - pad - gutter, min(ys) - pad
+    x1, y1 = max(xs) + pad, max(ys) + pad + gutter
+    ax, ay = x0 + 10, y1 - 6
+    out.append(f'<text class="axis" x="{ax + 12:.0f}" y="{ay:.0f}">UMAP 1 →</text>'
+               f'<text class="axis" x="{ax:.0f}" y="{ay - 12:.0f}" '
+               f'transform="rotate(-90 {ax:.0f} {ay - 12:.0f})">UMAP 2 →</text>')
+    out.insert(0, f'<svg class="embed" viewBox="{x0:.0f} {y0:.0f} {x1 - x0:.0f} {y1 - y0:.0f}" role="group" '
+                  f'aria-label="Scatter plot in the style of a single-cell UMAP. Each cluster is a lab; '
+                  f'select one to list its papers.">')
     out.append("</svg>")
     return Markup("".join(out))
 
@@ -345,8 +362,15 @@ def load_research(site: dict) -> dict:
             item["lab_info"] = by_id.get(item.get("lab"))
             if section in ("publications", "preprints") and item["lab_info"]:
                 item["lab_info"]["papers"].append(item)
+    ifs = research.get("impact_factors") or {}
     for lab in labs:
         lab["papers"].sort(key=lambda p: p["year"], reverse=True)
+        vals = [ifs[p["venue"]] for p in lab["papers"] if p.get("venue") in ifs]
+        lab["median_if"] = round(statistics.median(vals), 1) if vals else None
+    # area ∝ median IF, so linear scale ∝ sqrt; the biggest cluster gets 1.1×
+    top = max((lab["median_if"] or 0 for lab in labs), default=0)
+    for lab in labs:
+        lab["scale"] = 1.1 * math.sqrt(lab["median_if"] / top) if top and lab["median_if"] else 0.6
     research["labs_by_id"] = by_id
     return research
 
