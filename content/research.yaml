@@ -112,8 +112,6 @@ projects:
 
   - name: Stealth
     links: {}          # github.com/Viggyvenkat/EON is private; add {github: ...} once it's public
-    packages: [PyTorch, timm, huggingface-hub, peft, tiatoolbox, OpenSlide, squidpy, pyUCell]
-    skills: [vision transformers, model ensembling, NMF cell states, whole-slide imaging]
 
   - name: Hygieia
     blurb: >
