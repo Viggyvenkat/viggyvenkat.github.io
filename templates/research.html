@@ -38,7 +38,7 @@
           {% if not main_link %}<span class="soon">code coming soon</span>{% endif %}
         </p>
       </header>
-      <p class="blurb">{{ p.blurb }}</p>
+      {% if p.blurb %}<p class="blurb">{{ p.blurb }}</p>{% endif %}
       {% if p.packages or p.skills %}
       <dl class="stack">
         {% if p.packages %}<dt>Packages</dt><dd>{% for x in p.packages %}<span>{{ x }}</span>{% endfor %}</dd>{% endif %}

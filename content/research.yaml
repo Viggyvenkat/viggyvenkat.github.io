@@ -23,7 +23,7 @@ labs:
     place: Rutgers Cancer Institute
     years: 2023 – now
     color: white
-    did: Building OncoTerrain and EON to track malignancy-associated microenvironmental states in lung cancer across single-cell, spatial and histology data.
+    did: Building OncoTerrain and a stealth project to track malignancy-associated microenvironmental states in lung cancer across single-cell, spatial and histology data.
   - id: ahmed
     name: Ahmed Lab
     place: Rutgers Institute for Health
@@ -110,10 +110,7 @@ projects:
     packages: [scanpy, gseapy, pytorch-tabnet, scikit-learn, umap-learn, python-igraph, CellChat, copyKAT]
     skills: [single-cell RNA-seq, spatial transcriptomics, pathway scoring, survival analysis, tabular deep learning]
 
-  - name: EON
-    blurb: >
-      Transformer-ensemble computer-vision models that predict conserved, pan-carcinoma
-      cellular states (derived with NMF) directly from tissue images.
+  - name: Stealth
     links: {}          # github.com/Viggyvenkat/EON is private; add {github: ...} once it's public
     packages: [PyTorch, timm, huggingface-hub, peft, tiatoolbox, OpenSlide, squidpy, pyUCell]
     skills: [vision transformers, model ensembling, NMF cell states, whole-slide imaging]
